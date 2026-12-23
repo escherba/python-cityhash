@@ -14,7 +14,10 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        # macOS on Intel: arm64 runners often wait a long time for capacity,
+        # and Intel matches the x86-64 build (SSE4.2, cityhashcrc). arm64
+        # wheels are still built and tested by the publish workflow.
+        os: [windows-latest, macos-15-intel, ubuntu-latest]
         python-version: ["3.14"]
 
     runs-on: ${{ matrix.os }}
