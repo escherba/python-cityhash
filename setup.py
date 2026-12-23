@@ -50,7 +50,6 @@ CXXFLAGS = []
 
 print("system: %s-%d" % (SYSTEM, BITS))
 print("available CPU flags:", CPU_FLAGS)
-print("environment:", ", ".join(["%s=%s" % (k, v) for k, v in os.environ.items()]))
 
 if SYSTEM == "nt":
     CXXFLAGS.extend(["/O2"])
