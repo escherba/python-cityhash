@@ -13,7 +13,7 @@ DISTRIBUTE := sdist bdist_wheel
 
 PYENV := PYTHONPATH=. . env/bin/activate;
 INTERPRETER := python3
-PACKAGE_MGR := pip3
+PACKAGE_MGR := python3 -m pip
 PYVERSION := $(shell $(INTERPRETER) --version 2>&1)
 PYTHON := $(PYENV) $(INTERPRETER)
 PIP := $(PYENV) $(PACKAGE_MGR)
@@ -82,7 +82,7 @@ install:  $(BUILD_STAMP)  ## install package
 env: $(ENV_STAMP)  ## set up a virtual environment
 $(ENV_STAMP): setup.py requirements.txt
 	test -f $@ || $(INTERPRETER) -m venv $(VENV_OPTS) env
-	$(PIP) install -U pip wheel
+	$(PIP) install -U pip wheel setuptools
 	export SETUPTOOLS_USE_DISTUTILS=stdlib; $(PIP) install -r requirements.txt
 	$(PIP) freeze > pip-freeze.txt
 	$(PIP) install -e .
