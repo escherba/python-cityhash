@@ -10,7 +10,7 @@ Python wrapper for CityHash-CRC
 
 __author__      = "Eugene Scherba"
 __email__       = "escherba+cityhash@gmail.com"
-__version__     = '0.4.7'
+__version__     = '0.4.11'
 __all__         = [
     "CityHashCrc128",
     "CityHashCrc128WithSeed",
@@ -87,7 +87,7 @@ def CityHashCrc128(data) -> int:
     :param data: input data (string, bytes, or buffer object)
     :return: an integer representing a 128-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result
@@ -118,7 +118,7 @@ def CityHashCrc256Bytes(data) -> bytes:
     :param data: input data (string, bytes, or buffer object)
     :return: a bytes array representing a 128-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef uint64 out[4]
@@ -148,7 +148,7 @@ def CityHashCrc128WithSeed(data, seed: int = 0L) -> int:
     :param seed: seed value (defaults to 0)
     :return: an integer representing a 128-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result

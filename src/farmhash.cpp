@@ -1410,10 +1410,10 @@ static const char *__pyx_filename;
 
 static const char* const __pyx_f[] = {
   "src/farmhash.pyx",
-  "env/lib/python3.8/site-packages/Cython/Includes/cpython/contextvars.pxd",
-  "env/lib/python3.8/site-packages/Cython/Includes/cpython/type.pxd",
-  "env/lib/python3.8/site-packages/Cython/Includes/cpython/bool.pxd",
-  "env/lib/python3.8/site-packages/Cython/Includes/cpython/complex.pxd",
+  "cpython/contextvars.pxd",
+  "cpython/type.pxd",
+  "cpython/bool.pxd",
+  "cpython/complex.pxd",
 };
 /* #### Code section: utility_code_proto_before_types ### */
 /* Atomics.proto */
@@ -2256,10 +2256,10 @@ static const char __pyx_k_main[] = "__main__";
 static const char __pyx_k_name[] = "__name__";
 static const char __pyx_k_seed[] = "seed";
 static const char __pyx_k_test[] = "__test__";
-static const char __pyx_k_0_4_7[] = "0.4.7";
 static const char __pyx_k_email[] = "__email__";
 static const char __pyx_k_seed0[] = "seed0";
 static const char __pyx_k_seed1[] = "seed1";
+static const char __pyx_k_0_4_11[] = "0.4.11";
 static const char __pyx_k_author[] = "__author__";
 static const char __pyx_k_buffer[] = "buffer";
 static const char __pyx_k_module[] = "__module__";
@@ -2374,7 +2374,7 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #endif
 /* #### Code section: constant_name_defines ### */
 #define __pyx_kp_u_ __pyx_string_tab[0]
-#define __pyx_kp_u_0_4_7 __pyx_string_tab[1]
+#define __pyx_kp_u_0_4_11 __pyx_string_tab[1]
 #define __pyx_kp_u_Argument __pyx_string_tab[2]
 #define __pyx_kp_u_Eugene_Scherba __pyx_string_tab[3]
 #define __pyx_n_u_FarmHash128 __pyx_string_tab[4]
@@ -2912,7 +2912,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_FarmHash32, "FarmHash32(data) -> int\n\nObtain a 32-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_FarmHash32, "FarmHash32(data) -> int\n\nObtain a 32-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_1FarmHash32 = {"FarmHash32", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_1FarmHash32, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_FarmHash32};
 static PyObject *__pyx_pw_8farmhash_1FarmHash32(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3207,7 +3207,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_2Fingerprint32, "Fingerprint32(data) -> int\n\nObtain a 32-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_2Fingerprint32, "Fingerprint32(data) -> int\n\nObtain a 32-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_3Fingerprint32 = {"Fingerprint32", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_3Fingerprint32, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_2Fingerprint32};
 static PyObject *__pyx_pw_8farmhash_3Fingerprint32(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3502,7 +3502,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_4FarmHash32WithSeed, "FarmHash32WithSeed(data, uint32_t seed=0) -> int\n\nObtain a 32-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 32-bit integer, defaults to 0)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int32");
+PyDoc_STRVAR(__pyx_doc_8farmhash_4FarmHash32WithSeed, "FarmHash32WithSeed(data, uint32_t seed=0) -> int\n\nObtain a 32-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 32-bit integer, defaults to 0)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int32");
 static PyMethodDef __pyx_mdef_8farmhash_5FarmHash32WithSeed = {"FarmHash32WithSeed", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_5FarmHash32WithSeed, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_4FarmHash32WithSeed};
 static PyObject *__pyx_pw_8farmhash_5FarmHash32WithSeed(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3814,7 +3814,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_6FarmHash64, "FarmHash64(data) -> int\n\nObtain a 64-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_6FarmHash64, "FarmHash64(data) -> int\n\nObtain a 64-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_7FarmHash64 = {"FarmHash64", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_7FarmHash64, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_6FarmHash64};
 static PyObject *__pyx_pw_8farmhash_7FarmHash64(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -4109,7 +4109,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_8Fingerprint64, "Fingerprint64(data) -> int\n\nObtain a 64-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_8Fingerprint64, "Fingerprint64(data) -> int\n\nObtain a 64-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_9Fingerprint64 = {"Fingerprint64", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_9Fingerprint64, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_8Fingerprint64};
 static PyObject *__pyx_pw_8farmhash_9Fingerprint64(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -4404,7 +4404,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_10FarmHash64WithSeed, "FarmHash64WithSeed(data, uint64_t seed=0) -> int\n\nObtain a 64-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
+PyDoc_STRVAR(__pyx_doc_8farmhash_10FarmHash64WithSeed, "FarmHash64WithSeed(data, uint64_t seed=0) -> int\n\nObtain a 64-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
 static PyMethodDef __pyx_mdef_8farmhash_11FarmHash64WithSeed = {"FarmHash64WithSeed", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_11FarmHash64WithSeed, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_10FarmHash64WithSeed};
 static PyObject *__pyx_pw_8farmhash_11FarmHash64WithSeed(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -4716,7 +4716,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_12FarmHash64WithSeeds, "FarmHash64WithSeeds(data, uint64_t seed0=0, uint64_t seed1=0) -> int\n\nObtain a 64-bit hash using two seeds.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed0: first seed (a 64-bit integer, defaults to 0)\n:param seed1: second seed (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
+PyDoc_STRVAR(__pyx_doc_8farmhash_12FarmHash64WithSeeds, "FarmHash64WithSeeds(data, uint64_t seed0=0, uint64_t seed1=0) -> int\n\nObtain a 64-bit hash using two seeds.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed0: first seed (a 64-bit integer, defaults to 0)\n:param seed1: second seed (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
 static PyMethodDef __pyx_mdef_8farmhash_13FarmHash64WithSeeds = {"FarmHash64WithSeeds", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_13FarmHash64WithSeeds, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_12FarmHash64WithSeeds};
 static PyObject *__pyx_pw_8farmhash_13FarmHash64WithSeeds(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -5042,7 +5042,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_14FarmHash128, "FarmHash128(data) -> int\n\nObtain a 128-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_14FarmHash128, "FarmHash128(data) -> int\n\nObtain a 128-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_15FarmHash128 = {"FarmHash128", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_15FarmHash128, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_14FarmHash128};
 static PyObject *__pyx_pw_8farmhash_15FarmHash128(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -5374,7 +5374,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_16Fingerprint128, "Fingerprint128(data) -> int\n\nObtain a 128-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_16Fingerprint128, "Fingerprint128(data) -> int\n\nObtain a 128-bit hardware-independent fingerprint.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_17Fingerprint128 = {"Fingerprint128", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_17Fingerprint128, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_16Fingerprint128};
 static PyObject *__pyx_pw_8farmhash_17Fingerprint128(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -5706,7 +5706,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8farmhash_18FarmHash128WithSeed, "FarmHash128WithSeed(data, int seed: int = 0) -> int\n\nObtain a 128-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (defaults to 0)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8farmhash_18FarmHash128WithSeed, "FarmHash128WithSeed(data, int seed: int = 0) -> int\n\nObtain a 128-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (defaults to 0)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8farmhash_19FarmHash128WithSeed = {"FarmHash128WithSeed", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8farmhash_19FarmHash128WithSeed, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8farmhash_18FarmHash128WithSeed};
 static PyObject *__pyx_pw_8farmhash_19FarmHash128WithSeed(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -6485,7 +6485,7 @@ __Pyx_RefNannySetupContext("PyInit_farmhash", 0);
  * 
  * __author__      = "Eugene Scherba"             # <<<<<<<<<<<<<<
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.7'
+ * __version__     = '0.4.11'
 */
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_author, __pyx_mstate_global->__pyx_kp_u_Eugene_Scherba) < 0) __PYX_ERR(0, 11, __pyx_L1_error)
 
@@ -6493,7 +6493,7 @@ __Pyx_RefNannySetupContext("PyInit_farmhash", 0);
  * 
  * __author__      = "Eugene Scherba"
  * __email__       = "escherba+cityhash@gmail.com"             # <<<<<<<<<<<<<<
- * __version__     = '0.4.7'
+ * __version__     = '0.4.11'
  * __all__         = [
 */
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_email, __pyx_mstate_global->__pyx_kp_u_escherba_cityhash_gmail_com) < 0) __PYX_ERR(0, 12, __pyx_L1_error)
@@ -6501,15 +6501,15 @@ __Pyx_RefNannySetupContext("PyInit_farmhash", 0);
   /* "farmhash.pyx":13
  * __author__      = "Eugene Scherba"
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.7'             # <<<<<<<<<<<<<<
+ * __version__     = '0.4.11'             # <<<<<<<<<<<<<<
  * __all__         = [
  *     "FarmHash32",
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_version, __pyx_mstate_global->__pyx_kp_u_0_4_7) < 0) __PYX_ERR(0, 13, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_version, __pyx_mstate_global->__pyx_kp_u_0_4_11) < 0) __PYX_ERR(0, 13, __pyx_L1_error)
 
   /* "farmhash.pyx":14
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.7'
+ * __version__     = '0.4.11'
  * __all__         = [             # <<<<<<<<<<<<<<
  *     "FarmHash32",
  *     "FarmHash32WithSeed",
@@ -6708,7 +6708,7 @@ typedef struct {
 static const char * const __pyx_string_tab_encodings[] = { 0 };
 static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_, sizeof(__pyx_k_), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_ */
-  {__pyx_k_0_4_7, sizeof(__pyx_k_0_4_7), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_0_4_7 */
+  {__pyx_k_0_4_11, sizeof(__pyx_k_0_4_11), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_0_4_11 */
   {__pyx_k_Argument, sizeof(__pyx_k_Argument), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Argument */
   {__pyx_k_Eugene_Scherba, sizeof(__pyx_k_Eugene_Scherba), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Eugene_Scherba */
   {__pyx_k_FarmHash128, sizeof(__pyx_k_FarmHash128), 0, 1, 1}, /* PyObject cname: __pyx_n_u_FarmHash128 */

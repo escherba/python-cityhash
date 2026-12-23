@@ -10,7 +10,7 @@ Python wrapper for CityHash
 
 __author__      = "Eugene Scherba"
 __email__       = "escherba+cityhash@gmail.com"
-__version__     = '0.4.10'
+__version__     = '0.4.11'
 __all__         = [
     "CityHash32",
     "CityHash64",
@@ -89,7 +89,7 @@ def CityHash32(data) -> int:
     :param data: input data (string, bytes, or buffer object)
     :return: an integer representing a 32-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef uint32 result
@@ -118,7 +118,7 @@ def CityHash64(data) -> int:
     :param data: input data (string, bytes, or buffer object)
     :return: an integer representing a 64-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef uint64 result
@@ -148,7 +148,7 @@ def CityHash64WithSeed(data, uint64 seed=0ULL) -> int:
     :param seed: seed value (a 64-bit integer, defaults to 0)
     :return: an integer representing a 64-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     :raises OverflowError: if seed cannot be converted to unsigned int64
     """
     cdef Py_buffer buf
@@ -180,7 +180,7 @@ def CityHash64WithSeeds(data, uint64 seed0=0LL, uint64 seed1=0LL) -> int:
     :param seed1: second seed (a 64-bit integer, defaults to 0)
     :return: an integer representing a 64-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef uint64 result
@@ -209,7 +209,7 @@ def CityHash128(data) -> int:
     :param data: input data (string, bytes, or buffer object)
     :return: an integer representing a 128-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result
@@ -241,7 +241,7 @@ def CityHash128WithSeed(data, seed: int = 0L) -> int:
     :param seed: seed value (defaults to 0)
     :return: an integer representing a 128-bit hash of the input
     :raises TypeError: if data is not of one of input types
-    :raises ValueError: if input buffer is not C-contiguous
+    :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result

@@ -45,6 +45,13 @@ Usage example for FarmHash:
 
 ```
 
+Values from the non-fingerprint FarmHash functions (`FarmHash32`,
+`FarmHash64`, etc.) may differ between platforms and builds, because FarmHash
+picks a different algorithm depending on the CPU features it is compiled for.
+The values above are from an x86-64 Linux build. If you store hashes or compare
+them across machines, use the fingerprint functions below or the CityHash
+functions.
+
 ### Hardware-independent fingerprints
 
 Fingerprints are seedless hashes that are guaranteed to be hardware- and
@@ -57,6 +64,14 @@ persist hashed values.
 76434233956484675513733017140465933893
 
 ```
+
+### 128-bit values
+
+The 128-bit functions return a Python `int`. The underlying C++ functions
+return a pair of 64-bit words (`first`, `second`), which Google's code calls
+the low and high halves; this package returns `(first << 64) + second`. 128-bit
+seeds are split the same way. Keep this in mind when comparing results with
+other CityHash or FarmHash implementations.
 
 ### Incremental hashing
 
@@ -103,6 +118,17 @@ does not include a 256-bit function). Before using the CityHash-CRC functions,
 however, you may want to check that they provide sufficient randomness for your
 intended application.
 
+The `cityhashcrc` module is only built for x86-64 machines with SSE4.2, so it
+is missing on other platforms (such as Apple Silicon or ARM Linux). Code that
+should run everywhere can import it conditionally:
+
+``` python
+try:
+    from cityhashcrc import CityHashCrc128
+except ImportError:
+    CityHashCrc128 = None
+```
+
 ## Development
 
 ### Local workflow
@@ -129,8 +155,9 @@ make help
 The package wheels are built using
 [cibuildwheel](https://cibuildwheel.readthedocs.io/) and are distributed to
 PyPI using GitHub actions. The wheels contain compiled binaries and are
-available for the following platforms: windows-amd64, ubuntu-x86,
-linux-x86\_64, linux-aarch64, linux-riscv64, and macosx-x86\_64.
+available for the following platforms: Linux (x86-64, aarch64, riscv64),
+Windows (x86, x86-64), and macOS (x86-64, Apple Silicon). Type hints for all
+three modules are included.
 
 ## See Also
 
