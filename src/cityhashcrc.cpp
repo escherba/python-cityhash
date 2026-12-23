@@ -1412,10 +1412,10 @@ static const char *__pyx_filename;
 
 static const char* const __pyx_f[] = {
   "src/cityhashcrc.pyx",
-  "cpython/contextvars.pxd",
-  "cpython/type.pxd",
-  "cpython/bool.pxd",
-  "cpython/complex.pxd",
+  "env/lib/python3.8/site-packages/Cython/Includes/cpython/contextvars.pxd",
+  "env/lib/python3.8/site-packages/Cython/Includes/cpython/type.pxd",
+  "env/lib/python3.8/site-packages/Cython/Includes/cpython/bool.pxd",
+  "env/lib/python3.8/site-packages/Cython/Includes/cpython/complex.pxd",
 };
 /* #### Code section: utility_code_proto_before_types ### */
 /* Atomics.proto */
