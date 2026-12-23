@@ -10,6 +10,11 @@ CityHash-CRC, and the FarmHash Fingerprint functions. The other FarmHash
 functions may legitimately differ between platforms and builds.
 """
 import array
+import enum
+import os
+import sys
+import sysconfig
+import threading
 import unittest
 
 import cityhash
@@ -21,7 +26,7 @@ except ImportError:  # only built for x86-64 with SSE4.2
     cityhashcrc = None
 
 
-LENGTHS = [0, 1, 3, 4, 8, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 255, 256, 1000]
+LENGTHS = [0, 1, 3, 4, 8, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 255, 256, 1000, 16383, 16384, 100000]
 
 SEED64 = 0x9AE16A3B2F90404F
 SEED64B = 0xC3A5C85C97CB3127
@@ -63,6 +68,9 @@ EXPECTED = {
         2444983241,
         2828020151,
         2226032899,
+        4040492146,
+        2910689710,
+        681283099,
     ],
     'CityHash64': [
         11160318154034397263,
@@ -85,6 +93,9 @@ EXPECTED = {
         9597121884077312597,
         18229932783158529021,
         10711208671167433006,
+        16730159743113930447,
+        15715672802620105616,
+        13378004537081366307,
     ],
     'CityHash64WithSeed': [
         163783069847467613,
@@ -107,6 +118,9 @@ EXPECTED = {
         13988564226931185584,
         15001424627932575106,
         9080458248513567379,
+        7019280211951789282,
+        13646058685953612045,
+        13391393769488231683,
     ],
     'CityHash64WithSeeds': [
         5368305683319664402,
@@ -129,6 +143,9 @@ EXPECTED = {
         1316039259066752065,
         16087099305507637963,
         14826171943459184698,
+        5340256062281574570,
+        11910095541147037351,
+        9850209293370698729,
     ],
     'CityHash128': [
         82332263323914296566372529678324145705,
@@ -151,6 +168,9 @@ EXPECTED = {
         196235741088453722308277549551997859145,
         294177482001445911866969630386735722998,
         251592933941941641013075940700982003919,
+        190049155695856013326192245557059711864,
+        315916721047342638039013129894252172997,
+        301839980911666831581970158055960666563,
     ],
     'CityHash128WithSeed': [
         25581586562573117428450875233858180099,
@@ -173,6 +193,9 @@ EXPECTED = {
         277694430489475128609333776621419613843,
         285312881517610803053383873431792334554,
         42498188732074537485114919268964415417,
+        226791001985610838476857475461702996175,
+        246457201070377724548702698453218965934,
+        59219745486362237697861897762659390064,
     ],
     'Fingerprint32': [
         3696677242,
@@ -195,6 +218,9 @@ EXPECTED = {
         361915595,
         2449764062,
         2466676569,
+        2572342305,
+        647855299,
+        2878726278,
     ],
     'Fingerprint64': [
         11160318154034397263,
@@ -217,6 +243,9 @@ EXPECTED = {
         10543542710109211584,
         16298571597155337633,
         16150330943325068364,
+        3458812956614266748,
+        1150524437734664929,
+        15548867460290460663,
     ],
     'Fingerprint128': [
         82332263323914296566372529678324145705,
@@ -239,6 +268,9 @@ EXPECTED = {
         196235741088453722308277549551997859145,
         294177482001445911866969630386735722998,
         251592933941941641013075940700982003919,
+        190049155695856013326192245557059711864,
+        315916721047342638039013129894252172997,
+        301839980911666831581970158055960666563,
     ],
 }
 
@@ -264,6 +296,9 @@ EXPECTED_CRC = {
         196235741088453722308277549551997859145,
         294177482001445911866969630386735722998,
         146985823121792190292833466297502690097,
+        28058768016268927507184172302573545916,
+        150064319306586983002603545515648916684,
+        332064440369892022432706417062724111472,
     ],
     'CityHashCrc128WithSeed': [
         25581586562573117428450875233858180099,
@@ -286,6 +321,9 @@ EXPECTED_CRC = {
         277694430489475128609333776621419613843,
         285312881517610803053383873431792334554,
         331118365798112914113296819577106713741,
+        108582051914601794768179258223412791262,
+        227882837768155725746445857065157592732,
+        325138473444623033990563539215966048516,
     ],
     'CityHashCrc256Bytes': [
         '30f9a5e6242f1695e006ebf1f4bd0868824d627ba6f3b1b30bd84cbd122fa6c9',
@@ -308,6 +346,9 @@ EXPECTED_CRC = {
         'c4b33316da292d2fa9f874b2c701924607e4cd4c15cd24ae65e9e6af3885c5d1',
         'dcadb7630ddee898ca60473a27fce2b4e23812bee9a1fd09648199bc3ed33d70',
         '76ecf6f00d6d68b9908051fcebd01f97e10a5fb89770946e316bb82b96e7e77f',
+        '0a1460c92e3d3efc3d4ea1b2145ab4e7f5a1ec2f12ec1b15bca9c87460b64834',
+        '28794fd1775ef33014458f263ec1f6d100c227502c56e570cc9c30a329b78066',
+        '63c0214936cc073a47ad2dd9284afe7c679db559f048d1f9700c726564cad323',
     ],
 }
 
@@ -482,6 +523,86 @@ class TestInterface(unittest.TestCase):
             farmhash.FarmHash32WithSeed(b"abc", 1))
         with self.assertRaises(TypeError):
             cityhash.CityHash128WithSeed(b"abc", 1.0)
+
+
+    def test_seed_types(self):
+        """
+        Which seed types are accepted (as of 0.4.10): 128-bit seeds take
+        exactly int; 32- and 64-bit seeds take anything convertible to int.
+        """
+
+        class IntSubclass(int):
+            """int subclass"""
+
+        class Color(enum.IntEnum):
+            """IntEnum"""
+            RED = 5
+
+        int_likes = [True, IntSubclass(5), Color.RED, 1.0]
+        try:
+            import numpy  # pylint: disable=import-outside-toplevel
+            int_likes += [numpy.int64(5), numpy.uint64(5)]
+        except ImportError:
+            pass
+
+        seed128 = [cityhash.CityHash128WithSeed, farmhash.FarmHash128WithSeed]
+        if cityhashcrc is not None:
+            seed128.append(cityhashcrc.CityHashCrc128WithSeed)
+        for func in seed128:
+            for seed in int_likes + [None, "5", 5j]:
+                with self.assertRaises(TypeError, msg=(func.__name__, seed)):
+                    func(b"abc", seed)
+
+        seed_small = [cityhash.CityHash64WithSeed, cityhash.CityHash64WithSeeds,
+                      farmhash.FarmHash32WithSeed, farmhash.FarmHash64WithSeed,
+                      farmhash.FarmHash64WithSeeds]
+        for func in seed_small:
+            for seed in int_likes:
+                self.assertEqual(func(b"abc", seed), func(b"abc", int(seed)),
+                                 (func.__name__, seed))
+            for seed in (None, "5", 5j):
+                with self.assertRaises(TypeError, msg=(func.__name__, seed)):
+                    func(b"abc", seed)
+
+
+class TestThreads(unittest.TestCase):
+
+    """concurrent calls give the same results as sequential ones"""
+
+    def test_concurrent_hashing(self):
+        """hash small and large inputs from several threads at once"""
+        inputs = [make_data(n) for n in (3, 1000, 16384, 100000)]
+        inputs += [bytearray(inputs[-1]), memoryview(inputs[-1]),
+                   inputs[-1].decode("latin-1")]
+        expected = [[func(x) for x in inputs] for func in ALL_FUNCS]
+        errors = []
+        barrier = threading.Barrier(8)
+
+        def worker():
+            try:
+                barrier.wait()
+                for _ in range(20):
+                    for func, values in zip(ALL_FUNCS, expected):
+                        for x, value in zip(inputs, values):
+                            if func(x) != value:
+                                errors.append((func.__name__, len(x)))
+            except Exception as exc:  # pylint: disable=broad-except
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker) for _ in range(8)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(errors, [])
+
+    @unittest.skipUnless(sysconfig.get_config_var("Py_GIL_DISABLED"),
+                         "not a free-threaded Python build")
+    def test_gil_stays_disabled(self):
+        """importing the modules does not re-enable the GIL"""
+        if "PYTHON_GIL" in os.environ or "gil" in sys._xoptions:
+            self.skipTest("GIL setting overridden")
+        self.assertFalse(sys._is_gil_enabled())  # pylint: disable=protected-access
 
 
 if __name__ == "__main__":

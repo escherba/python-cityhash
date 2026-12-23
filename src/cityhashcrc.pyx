@@ -2,6 +2,7 @@
 #cython: embedsignature=True
 #cython: binding=False
 #cython: language_level=3
+#cython: freethreading_compatible=True
 #distutils: language=c++
 
 """
@@ -81,6 +82,42 @@ cdef object _type_error(argname: str, expected: object, value: object):
     )
 
 
+cdef inline int _get_input(object data, Py_buffer* buf, const char** ptr,
+                           Py_ssize_t* length) except -1:
+    """Point ptr and length at the bytes to hash.
+
+    Returns 1 if a buffer was acquired, which the caller must release with
+    PyBuffer_Release(buf), and 0 otherwise. A str is hashed as UTF-8.
+    """
+    if PyUnicode_Check(data):
+        ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+        return 0
+    if PyBytes_Check(data):
+        ptr[0] = <const char*>PyBytes_AS_STRING(data)
+        length[0] = PyBytes_GET_SIZE(data)
+        return 0
+    if PyObject_CheckBuffer(data):
+        PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+        ptr[0] = <const char*>buf.buf
+        length[0] = buf.len
+        return 1
+    raise _type_error("data", ["basestring", "buffer"], data)
+
+
+cdef inline int _check_seed128(object seed) except -1:
+    """Accept exactly int for 128-bit seeds.
+
+    Not bool, int subclasses or NumPy integers: this matches releases up to
+    0.4.10, and is checked here rather than through a `seed: int` annotation,
+    whose meaning differs between Cython versions.
+    """
+    if type(seed) is not int:
+        raise TypeError(
+            "Argument 'seed' has incorrect type (expected int, got %s)" %
+            type(seed).__name__)
+    return 0
+
+
 def CityHashCrc128(data) -> int:
     """Obtain a 128-bit hash from input data.
 
@@ -91,57 +128,41 @@ def CityHashCrc128(data) -> int:
     """
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result
-    cdef const char* encoding
-    cdef Py_ssize_t encoding_size = 0
+    cdef const char* ptr
+    cdef Py_ssize_t length
+    cdef bint release
 
-    if PyUnicode_Check(data):
-        encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
-        result = c_HashCrc128(encoding, encoding_size)
-    elif PyBytes_Check(data):
-        result = c_HashCrc128(
-            <const char*>PyBytes_AS_STRING(data),
-            PyBytes_GET_SIZE(data))
-    elif PyObject_CheckBuffer(data):
-        PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
-        result = c_HashCrc128(<const char*>buf.buf, buf.len)
+    release = _get_input(data, &buf, &ptr, &length)
+    result = c_HashCrc128(ptr, length)
+    if release:
         PyBuffer_Release(&buf)
-    else:
-        raise _type_error("data", ["basestring", "buffer"], data)
     first = <object>PyLong_FromUnsignedLongLong(result.first)
     second = <object>PyLong_FromUnsignedLongLong(result.second)
     return (first << 64ULL) + second
 
 
 def CityHashCrc256Bytes(data) -> bytes:
-    """Obtain a 128-bit hash from input data.
+    """Obtain a 256-bit hash from input data.
 
     :param data: input data (string, bytes, or buffer object)
-    :return: a bytes array representing a 128-bit hash of the input
+    :return: 32 bytes representing a 256-bit hash of the input
     :raises TypeError: if data is not of one of input types
     :raises BufferError: if input buffer is not C-contiguous
     """
     cdef Py_buffer buf
     cdef uint64 out[4]
-    cdef const char* encoding
-    cdef Py_ssize_t encoding_size = 0
+    cdef const char* ptr
+    cdef Py_ssize_t length
+    cdef bint release
 
-    if PyUnicode_Check(data):
-        encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
-        c_HashCrc256(encoding, encoding_size, out)
-    elif PyBytes_Check(data):
-        c_HashCrc256(
-            <const char *>PyBytes_AS_STRING(data),
-            PyBytes_GET_SIZE(data), out)
-    elif PyObject_CheckBuffer(data):
-        PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
-        c_HashCrc256(<const char *>buf.buf, buf.len, out)
+    release = _get_input(data, &buf, &ptr, &length)
+    c_HashCrc256(ptr, length, out)
+    if release:
         PyBuffer_Release(&buf)
-    else:
-        raise _type_error("data", ["basestring", "buffer"], data)
     return PyBytes_FromStringAndSize(<char *>out, 32)
 
 
-def CityHashCrc128WithSeed(data, seed: int = 0L) -> int:
+def CityHashCrc128WithSeed(data, seed=0) -> int:
     """Obtain a 128-bit hash using a seed.
 
     :param data: input data (string, bytes, or buffer object)
@@ -153,25 +174,18 @@ def CityHashCrc128WithSeed(data, seed: int = 0L) -> int:
     cdef Py_buffer buf
     cdef pair[uint64, uint64] result
     cdef pair[uint64, uint64] tseed
-    cdef const char* encoding
-    cdef Py_ssize_t encoding_size = 0
+    cdef const char* ptr
+    cdef Py_ssize_t length
+    cdef bint release
 
+    _check_seed128(seed)
     tseed.first = seed >> 64ULL
     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
 
-    if PyUnicode_Check(data):
-        encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
-        result = c_HashCrc128WithSeed(encoding, encoding_size, tseed)
-    elif PyBytes_Check(data):
-        result = c_HashCrc128WithSeed(
-            <const char*>PyBytes_AS_STRING(data),
-            PyBytes_GET_SIZE(data), tseed)
-    elif PyObject_CheckBuffer(data):
-        PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
-        result = c_HashCrc128WithSeed(<const char*>buf.buf, buf.len, tseed)
+    release = _get_input(data, &buf, &ptr, &length)
+    result = c_HashCrc128WithSeed(ptr, length, tseed)
+    if release:
         PyBuffer_Release(&buf)
-    else:
-        raise _type_error("data", ["basestring", "buffer"], data)
     first = <object>PyLong_FromUnsignedLongLong(result.first)
     second = <object>PyLong_FromUnsignedLongLong(result.second)
     return (first << 64ULL) + second

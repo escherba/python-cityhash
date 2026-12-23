@@ -46,7 +46,8 @@ jobs:
         with:
           output-dir: wheelhouse
         env:
-          CIBW_BUILD: '{cp38,cp39,cp310,cp311,cp312,cp313,cp314}-{manylinux_x86_64,manylinux_aarch64,manylinux_riscv64,win32,win_amd64,macosx_x86_64} {cp39,cp310,cp311,cp312,cp313,cp314}-macosx_arm64'
+          CIBW_BUILD: '{cp38,cp39,cp310,cp311,cp312,cp313,cp314}-{manylinux_x86_64,manylinux_aarch64,manylinux_riscv64,win32,win_amd64,macosx_x86_64} {cp39,cp310,cp311,cp312,cp313,cp314}-macosx_arm64 {cp313t,cp314t}-{manylinux_x86_64,manylinux_aarch64,win_amd64,macosx_x86_64,macosx_arm64}'
+          CIBW_ENABLE: cpython-freethreading  # needed for cp313t; cp314t builds by default
           CIBW_MANYLINUX_AARCH64_IMAGE: manylinux2014
           CIBW_ARCHS_LINUX: 'auto aarch64 riscv64'
           CIBW_ARCHS_MACOS: ${{ matrix.macos_archs }}

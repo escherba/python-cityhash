@@ -156,8 +156,10 @@ The package wheels are built using
 [cibuildwheel](https://cibuildwheel.readthedocs.io/) and are distributed to
 PyPI using GitHub actions. The wheels contain compiled binaries and are
 available for the following platforms: Linux (x86-64, aarch64, riscv64),
-Windows (x86, x86-64), and macOS (x86-64, Apple Silicon). Type hints for all
-three modules are included.
+Windows (x86, x86-64), and macOS (x86-64, Apple Silicon). Wheels for
+free-threaded Python (3.13t and 3.14t) are provided for the 64-bit platforms
+except riscv64; on those builds, hashing from several threads runs in
+parallel. Type hints for all three modules are included.
 
 ## See Also
 
