@@ -14,7 +14,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-24.04, windows-2022, macOS-13]
+        include:
+          - os: ubuntu-24.04
+          - os: windows-2022
+          # Build each macOS architecture natively: setup.py picks SSE4.2/AES
+          # flags (and whether to build cityhashcrc) from the build host CPU,
+          # so x86_64 wheels must be built on an Intel runner.
+          - os: macos-15-intel
+            macos_archs: x86_64
+          - os: macos-15
+            macos_archs: arm64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,13 +46,13 @@ jobs:
         with:
           output-dir: wheelhouse
         env:
-          CIBW_BUILD: '{cp38,cp39,cp310,cp311,cp312,cp313,cp314}-{manylinux_x86_64,manylinux_aarch64,manylinux_riscv64,win32,win_amd64,macosx_x86_64} {cp39,cp310,cp311,cp312,cp313,cp314}-macosx_arm64'
+          CIBW_BUILD: '{cp38,cp39,cp310,cp311,cp312,cp313,cp314}-{manylinux_x86_64,manylinux_aarch64,manylinux_riscv64,win32,win_amd64,macosx_x86_64} {cp39,cp310,cp311,cp312,cp313,cp314}-macosx_arm64 {cp313t,cp314t}-{manylinux_x86_64,manylinux_aarch64,win_amd64,macosx_x86_64,macosx_arm64}'
+          CIBW_ENABLE: cpython-freethreading  # needed for cp313t; cp314t builds by default
           CIBW_MANYLINUX_AARCH64_IMAGE: manylinux2014
           CIBW_ARCHS_LINUX: 'auto aarch64 riscv64'
-          CIBW_ARCHS_MACOS: 'auto arm64'
+          CIBW_ARCHS_MACOS: ${{ matrix.macos_archs }}
           CIBW_TEST_REQUIRES: pytest
           CIBW_TEST_COMMAND: 'pytest -s {project}/tests'
-          CIBW_TEST_SKIP: '*-macosx_arm64'  # Until the day Apple silicon instances are available on GitHub Actions
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -65,8 +74,8 @@ jobs:
 
       - name: Build sdist
         run: |
-          pip install py-cpuinfo
-          python setup.py build sdist
+          pip install build
+          python -m build --sdist
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

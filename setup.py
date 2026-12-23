@@ -5,6 +5,7 @@ import platform
 import struct
 
 from setuptools import setup
+from setuptools.command.build_ext import build_ext as _setuptools_build_ext
 from setuptools.dist import Distribution
 from setuptools.extension import Extension
 
@@ -85,12 +86,36 @@ if HAVE_AES and (TARGET_ARCH == "x86_64") and (BITS == 64):
 
 if USE_CYTHON:
     print("building extension using Cython")
-    CMDCLASS = {"build_ext": build_ext}
+    _BaseBuildExt = build_ext
     SRC_EXT = ".pyx"
 else:
     print("building extension w/o Cython")
-    CMDCLASS = {}
+    _BaseBuildExt = _setuptools_build_ext
     SRC_EXT = ".cpp"
+
+
+class BuildExtWithStubs(_BaseBuildExt):
+    """
+    Build the extensions, then install each one's type stub (src/<name>.pyi)
+    as a stub-only package, <name>-stubs/__init__.pyi (PEP 561). The
+    extensions are top-level modules, and type checkers such as mypy only
+    honor installed stubs for packages, so a bare <name>.pyi is not enough.
+    """
+
+    def run(self):
+        _BaseBuildExt.run(self)
+        if self.inplace:
+            return  # stubs already sit next to the extensions in src/
+        for ext in self.extensions:
+            stub_dir = os.path.join(self.build_lib, ext.name + "-stubs")
+            self.mkpath(stub_dir)
+            self.copy_file(
+                os.path.join("src", ext.name + ".pyi"),
+                os.path.join(stub_dir, "__init__.pyi"),
+            )
+
+
+CMDCLASS = {"build_ext": BuildExtWithStubs}
 
 EXT_MODULES = [
     Extension(
@@ -127,7 +152,7 @@ if HAVE_SSE42 and (TARGET_ARCH == "x86_64") and (BITS == 64):
     )
 
 
-VERSION = "0.4.10"
+VERSION = "0.4.11"
 URL = "https://github.com/escherba/python-cityhash"
 
 
@@ -152,7 +177,7 @@ setup(
     download_url=URL + "/tarball/master/" + VERSION,
     name="cityhash",
     license="MIT",
-    python_requires='>=3.6',
+    python_requires='>=3.8',
     zip_safe=False,
     cmdclass=CMDCLASS,
     ext_modules=EXT_MODULES,
@@ -174,14 +199,14 @@ setup(
         "Operating System :: OS Independent",
         "Programming Language :: C++",
         "Programming Language :: Cython",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: Free Threading :: 3 - Stable",
         "Topic :: Scientific/Engineering :: Information Analysis",
         "Topic :: Software Development :: Libraries",
         "Topic :: System :: Distributed Computing",

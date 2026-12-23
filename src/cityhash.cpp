@@ -1799,6 +1799,9 @@ static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethO(PyObject *func, PyObject
 #define __Pyx_PyObject_FastCall(func, args, nargs)  __Pyx_PyObject_FastCallDict(func, args, (size_t)(nargs), NULL)
 static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObject * const*args, size_t nargs, PyObject *kwargs);
 
+/* RaiseException.proto */
+static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause);
+
 /* TupleAndListFromArray.proto */
 #if CYTHON_COMPILING_IN_CPYTHON
 static CYTHON_INLINE PyObject* __Pyx_PyList_FromArray(PyObject *const *src, Py_ssize_t n);
@@ -1917,17 +1920,8 @@ static CYTHON_INLINE PyObject *__Pyx_CallUnboundCMethod2(__Pyx_CachedCFunction *
 static void __Pyx_RaiseArgtupleInvalid(const char* func_name, int exact,
     Py_ssize_t num_min, Py_ssize_t num_max, Py_ssize_t num_found);
 
-/* RaiseException.proto */
-static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause);
-
 /* RaiseUnexpectedTypeError.proto */
 static int __Pyx_RaiseUnexpectedTypeError(const char *expected, PyObject *obj);
-
-/* ArgTypeTest.proto */
-#define __Pyx_ArgTypeTest(obj, type, none_allowed, name, exact)\
-    ((likely(__Pyx_IS_TYPE(obj, type) | (none_allowed && (obj == Py_None)))) ? 1 :\
-        __Pyx__ArgTypeTest(obj, type, name, exact))
-static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact);
 
 /* TypeImport.proto */
 #ifndef __PYX_HAVE_RT_ImportType_proto_3_1_4
@@ -2234,6 +2228,8 @@ static CYTHON_INLINE double __pyx_f_7cpython_7complex_7complex_4imag_imag(PyComp
 
 /* Module declarations from "cityhash" */
 static PyObject *__pyx_f_8cityhash__type_error(PyObject *, PyObject *, PyObject *); /*proto*/
+static CYTHON_INLINE int __pyx_f_8cityhash__get_input(PyObject *, Py_buffer *, char const **, Py_ssize_t *); /*proto*/
+static CYTHON_INLINE int __pyx_f_8cityhash__check_seed128(PyObject *); /*proto*/
 /* #### Code section: typeinfo ### */
 /* #### Code section: before_global_var ### */
 #define __Pyx_MODULE_NAME "cityhash"
@@ -2256,14 +2252,13 @@ static const char __pyx_k_test[] = "__test__";
 static const char __pyx_k_email[] = "__email__";
 static const char __pyx_k_seed0[] = "seed0";
 static const char __pyx_k_seed1[] = "seed1";
-static const char __pyx_k_0_4_10[] = "0.4.10";
+static const char __pyx_k_0_4_11[] = "0.4.11";
 static const char __pyx_k_author[] = "__author__";
 static const char __pyx_k_buffer[] = "buffer";
 static const char __pyx_k_module[] = "__module__";
 static const char __pyx_k_instead[] = "' instead";
 static const char __pyx_k_version[] = "__version__";
 static const char __pyx_k_Argument[] = "Argument '";
-static const char __pyx_k_add_note[] = "add_note";
 static const char __pyx_k_cityhash[] = "cityhash";
 static const char __pyx_k_qualname[] = "__qualname__";
 static const char __pyx_k_TypeError[] = "TypeError";
@@ -2279,7 +2274,7 @@ static const char __pyx_k_CityHash64WithSeeds[] = "CityHash64WithSeeds";
 static const char __pyx_k_Python_wrapper_for_CityHash[] = "\nPython wrapper for CityHash\n";
 static const char __pyx_k_escherba_cityhash_gmail_com[] = "escherba+cityhash@gmail.com";
 static const char __pyx_k_has_incorrect_type_expected[] = "' has incorrect type: expected ";
-static const char __pyx_k_Note_that_Cython_is_deliberately[] = "Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.";
+static const char __pyx_k_Argument_seed_has_incorrect_type[] = "Argument 'seed' has incorrect type (expected int, got %s)";
 /* #### Code section: decls ### */
 static PyObject *__pyx_pf_8cityhash_CityHash32(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data); /* proto */
 static PyObject *__pyx_pf_8cityhash_2CityHash64(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data); /* proto */
@@ -2329,8 +2324,8 @@ typedef struct {
   PyTypeObject *__pyx_ptype_7cpython_4bool_bool;
   PyTypeObject *__pyx_ptype_7cpython_7complex_complex;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_pop;
-  PyObject *__pyx_string_tab[35];
-  PyObject *__pyx_int_0L;
+  PyObject *__pyx_string_tab[34];
+  PyObject *__pyx_int_0;
   PyObject *__pyx_int_64L;
   PyObject *__pyx_int_0xffffffffffffffffL;
 /* #### Code section: module_state_contents ### */
@@ -2363,40 +2358,39 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #endif
 /* #### Code section: constant_name_defines ### */
 #define __pyx_kp_u_ __pyx_string_tab[0]
-#define __pyx_kp_u_0_4_10 __pyx_string_tab[1]
+#define __pyx_kp_u_0_4_11 __pyx_string_tab[1]
 #define __pyx_kp_u_Argument __pyx_string_tab[2]
-#define __pyx_n_u_CityHash128 __pyx_string_tab[3]
-#define __pyx_n_u_CityHash128WithSeed __pyx_string_tab[4]
-#define __pyx_n_u_CityHash32 __pyx_string_tab[5]
-#define __pyx_n_u_CityHash64 __pyx_string_tab[6]
-#define __pyx_n_u_CityHash64WithSeed __pyx_string_tab[7]
-#define __pyx_n_u_CityHash64WithSeeds __pyx_string_tab[8]
-#define __pyx_kp_u_Eugene_Scherba __pyx_string_tab[9]
-#define __pyx_kp_u_Note_that_Cython_is_deliberately __pyx_string_tab[10]
+#define __pyx_kp_u_Argument_seed_has_incorrect_type __pyx_string_tab[3]
+#define __pyx_n_u_CityHash128 __pyx_string_tab[4]
+#define __pyx_n_u_CityHash128WithSeed __pyx_string_tab[5]
+#define __pyx_n_u_CityHash32 __pyx_string_tab[6]
+#define __pyx_n_u_CityHash64 __pyx_string_tab[7]
+#define __pyx_n_u_CityHash64WithSeed __pyx_string_tab[8]
+#define __pyx_n_u_CityHash64WithSeeds __pyx_string_tab[9]
+#define __pyx_kp_u_Eugene_Scherba __pyx_string_tab[10]
 #define __pyx_n_u_TypeError __pyx_string_tab[11]
-#define __pyx_kp_u_add_note __pyx_string_tab[12]
-#define __pyx_n_u_all __pyx_string_tab[13]
-#define __pyx_n_u_author __pyx_string_tab[14]
-#define __pyx_n_u_basestring __pyx_string_tab[15]
-#define __pyx_n_u_buffer __pyx_string_tab[16]
-#define __pyx_n_u_cityhash __pyx_string_tab[17]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[18]
-#define __pyx_n_u_data __pyx_string_tab[19]
-#define __pyx_n_u_email __pyx_string_tab[20]
-#define __pyx_kp_u_escherba_cityhash_gmail_com __pyx_string_tab[21]
-#define __pyx_kp_u_got __pyx_string_tab[22]
-#define __pyx_kp_u_has_incorrect_type_expected __pyx_string_tab[23]
-#define __pyx_kp_u_instead __pyx_string_tab[24]
-#define __pyx_n_u_main __pyx_string_tab[25]
-#define __pyx_n_u_module __pyx_string_tab[26]
-#define __pyx_n_u_name __pyx_string_tab[27]
-#define __pyx_n_u_pop __pyx_string_tab[28]
-#define __pyx_n_u_qualname __pyx_string_tab[29]
-#define __pyx_n_u_seed __pyx_string_tab[30]
-#define __pyx_n_u_seed0 __pyx_string_tab[31]
-#define __pyx_n_u_seed1 __pyx_string_tab[32]
-#define __pyx_n_u_test __pyx_string_tab[33]
-#define __pyx_n_u_version __pyx_string_tab[34]
+#define __pyx_n_u_all __pyx_string_tab[12]
+#define __pyx_n_u_author __pyx_string_tab[13]
+#define __pyx_n_u_basestring __pyx_string_tab[14]
+#define __pyx_n_u_buffer __pyx_string_tab[15]
+#define __pyx_n_u_cityhash __pyx_string_tab[16]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[17]
+#define __pyx_n_u_data __pyx_string_tab[18]
+#define __pyx_n_u_email __pyx_string_tab[19]
+#define __pyx_kp_u_escherba_cityhash_gmail_com __pyx_string_tab[20]
+#define __pyx_kp_u_got __pyx_string_tab[21]
+#define __pyx_kp_u_has_incorrect_type_expected __pyx_string_tab[22]
+#define __pyx_kp_u_instead __pyx_string_tab[23]
+#define __pyx_n_u_main __pyx_string_tab[24]
+#define __pyx_n_u_module __pyx_string_tab[25]
+#define __pyx_n_u_name __pyx_string_tab[26]
+#define __pyx_n_u_pop __pyx_string_tab[27]
+#define __pyx_n_u_qualname __pyx_string_tab[28]
+#define __pyx_n_u_seed __pyx_string_tab[29]
+#define __pyx_n_u_seed0 __pyx_string_tab[30]
+#define __pyx_n_u_seed1 __pyx_string_tab[31]
+#define __pyx_n_u_test __pyx_string_tab[32]
+#define __pyx_n_u_version __pyx_string_tab[33]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -2420,8 +2414,8 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_4type_type);
   Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_4bool_bool);
   Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_7complex_complex);
-  for (int i=0; i<35; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
-  Py_CLEAR(clear_module_state->__pyx_int_0L);
+  for (int i=0; i<34; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  Py_CLEAR(clear_module_state->__pyx_int_0);
   Py_CLEAR(clear_module_state->__pyx_int_64L);
   Py_CLEAR(clear_module_state->__pyx_int_0xffffffffffffffffL);
   return 0;
@@ -2447,8 +2441,8 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_4type_type);
   Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_4bool_bool);
   Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_7complex_complex);
-  for (int i=0; i<35; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
-  __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_0L);
+  for (int i=0; i<34; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_0);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_64L);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_0xffffffffffffffffL);
   return 0;
@@ -2773,7 +2767,7 @@ static CYTHON_INLINE PyObject *__pyx_f_7cpython_11contextvars_get_value_no_defau
 }
 #endif /*!(#if !CYTHON_COMPILING_IN_LIMITED_API)*/
 
-/* "cityhash.pyx":79
+/* "cityhash.pyx":80
  * 
  * 
  * cdef object _type_error(argname: str, expected: object, value: object):             # <<<<<<<<<<<<<<
@@ -2797,7 +2791,7 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("_type_error", 0);
 
-  /* "cityhash.pyx":80
+  /* "cityhash.pyx":81
  * 
  * cdef object _type_error(argname: str, expected: object, value: object):
  *     return TypeError(             # <<<<<<<<<<<<<<
@@ -2809,18 +2803,18 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
   __Pyx_INCREF(__pyx_builtin_TypeError);
   __pyx_t_3 = __pyx_builtin_TypeError; 
 
-  /* "cityhash.pyx":82
+  /* "cityhash.pyx":83
  *     return TypeError(
  *         "Argument '%s' has incorrect type: expected %s, got '%s' instead" %
  *         (argname, expected, type(value).__name__)             # <<<<<<<<<<<<<<
  *     )
  * 
 */
-  __pyx_t_4 = __Pyx_PyObject_FormatSimpleAndDecref(PyObject_Str(__pyx_v_expected), __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_FormatSimpleAndDecref(PyObject_Str(__pyx_v_expected), __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 83, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(((PyObject *)Py_TYPE(__pyx_v_value)), __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(((PyObject *)Py_TYPE(__pyx_v_value)), __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 83, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_6 = __Pyx_PyObject_FormatSimpleAndDecref(PyObject_Str(__pyx_t_5), __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 82, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_FormatSimpleAndDecref(PyObject_Str(__pyx_t_5), __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 83, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_7[0] = __pyx_mstate_global->__pyx_kp_u_Argument;
@@ -2831,7 +2825,7 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
   __pyx_t_7[5] = __pyx_t_6;
   __pyx_t_7[6] = __pyx_mstate_global->__pyx_kp_u_instead;
 
-  /* "cityhash.pyx":81
+  /* "cityhash.pyx":82
  * cdef object _type_error(argname: str, expected: object, value: object):
  *     return TypeError(
  *         "Argument '%s' has incorrect type: expected %s, got '%s' instead" %             # <<<<<<<<<<<<<<
@@ -2839,7 +2833,7 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
  *     )
 */
   __pyx_t_5 = __Pyx_PyUnicode_Join(__pyx_t_7, 7, 10 + __Pyx_PyUnicode_GET_LENGTH(__pyx_v_argname) + 31 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4) + 7 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_6) + 9, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_v_argname) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_6));
-  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 81, __pyx_L1_error)
+  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 82, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
@@ -2850,14 +2844,14 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 80, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 81, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":79
+  /* "cityhash.pyx":80
  * 
  * 
  * cdef object _type_error(argname: str, expected: object, value: object):             # <<<<<<<<<<<<<<
@@ -2881,7 +2875,332 @@ static PyObject *__pyx_f_8cityhash__type_error(PyObject *__pyx_v_argname, PyObje
   return __pyx_r;
 }
 
-/* "cityhash.pyx":86
+/* "cityhash.pyx":87
+ * 
+ * 
+ * cdef inline int _get_input(object data, Py_buffer* buf, const char** ptr,             # <<<<<<<<<<<<<<
+ *                            Py_ssize_t* length) except -1:
+ *     """Point ptr and length at the bytes to hash.
+*/
+
+static CYTHON_INLINE int __pyx_f_8cityhash__get_input(PyObject *__pyx_v_data, Py_buffer *__pyx_v_buf, char const **__pyx_v_ptr, Py_ssize_t *__pyx_v_length) {
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  char const *__pyx_t_2;
+  int __pyx_t_3;
+  Py_ssize_t __pyx_t_4;
+  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_6 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("_get_input", 0);
+
+  /* "cityhash.pyx":94
+ *     PyBuffer_Release(buf), and 0 otherwise. A str is hashed as UTF-8.
+ *     """
+ *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+ *         return 0
+*/
+  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
+  if (__pyx_t_1) {
+
+    /* "cityhash.pyx":95
+ *     """
+ *     if PyUnicode_Check(data):
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)             # <<<<<<<<<<<<<<
+ *         return 0
+ *     if PyBytes_Check(data):
+*/
+    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, __pyx_v_length); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 95, __pyx_L1_error)
+    (__pyx_v_ptr[0]) = __pyx_t_2;
+
+    /* "cityhash.pyx":96
+ *     if PyUnicode_Check(data):
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+ *         return 0             # <<<<<<<<<<<<<<
+ *     if PyBytes_Check(data):
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)
+*/
+    __pyx_r = 0;
+    goto __pyx_L0;
+
+    /* "cityhash.pyx":94
+ *     PyBuffer_Release(buf), and 0 otherwise. A str is hashed as UTF-8.
+ *     """
+ *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+ *         return 0
+*/
+  }
+
+  /* "cityhash.pyx":97
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+ *         return 0
+ *     if PyBytes_Check(data):             # <<<<<<<<<<<<<<
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)
+ *         length[0] = PyBytes_GET_SIZE(data)
+*/
+  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
+  if (__pyx_t_1) {
+
+    /* "cityhash.pyx":98
+ *         return 0
+ *     if PyBytes_Check(data):
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)             # <<<<<<<<<<<<<<
+ *         length[0] = PyBytes_GET_SIZE(data)
+ *         return 0
+*/
+    (__pyx_v_ptr[0]) = ((char const *)PyBytes_AS_STRING(__pyx_v_data));
+
+    /* "cityhash.pyx":99
+ *     if PyBytes_Check(data):
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)
+ *         length[0] = PyBytes_GET_SIZE(data)             # <<<<<<<<<<<<<<
+ *         return 0
+ *     if PyObject_CheckBuffer(data):
+*/
+    (__pyx_v_length[0]) = PyBytes_GET_SIZE(__pyx_v_data);
+
+    /* "cityhash.pyx":100
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)
+ *         length[0] = PyBytes_GET_SIZE(data)
+ *         return 0             # <<<<<<<<<<<<<<
+ *     if PyObject_CheckBuffer(data):
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+*/
+    __pyx_r = 0;
+    goto __pyx_L0;
+
+    /* "cityhash.pyx":97
+ *         ptr[0] = PyUnicode_AsUTF8AndSize(data, length)
+ *         return 0
+ *     if PyBytes_Check(data):             # <<<<<<<<<<<<<<
+ *         ptr[0] = <const char*>PyBytes_AS_STRING(data)
+ *         length[0] = PyBytes_GET_SIZE(data)
+*/
+  }
+
+  /* "cityhash.pyx":101
+ *         length[0] = PyBytes_GET_SIZE(data)
+ *         return 0
+ *     if PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+ *         ptr[0] = <const char*>buf.buf
+*/
+  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
+  if (__pyx_t_1) {
+
+    /* "cityhash.pyx":102
+ *         return 0
+ *     if PyObject_CheckBuffer(data):
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
+ *         ptr[0] = <const char*>buf.buf
+ *         length[0] = buf.len
+*/
+    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, __pyx_v_buf, PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 102, __pyx_L1_error)
+
+    /* "cityhash.pyx":103
+ *     if PyObject_CheckBuffer(data):
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+ *         ptr[0] = <const char*>buf.buf             # <<<<<<<<<<<<<<
+ *         length[0] = buf.len
+ *         return 1
+*/
+    (__pyx_v_ptr[0]) = ((char const *)__pyx_v_buf->buf);
+
+    /* "cityhash.pyx":104
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+ *         ptr[0] = <const char*>buf.buf
+ *         length[0] = buf.len             # <<<<<<<<<<<<<<
+ *         return 1
+ *     raise _type_error("data", ["basestring", "buffer"], data)
+*/
+    __pyx_t_4 = __pyx_v_buf->len;
+    (__pyx_v_length[0]) = __pyx_t_4;
+
+    /* "cityhash.pyx":105
+ *         ptr[0] = <const char*>buf.buf
+ *         length[0] = buf.len
+ *         return 1             # <<<<<<<<<<<<<<
+ *     raise _type_error("data", ["basestring", "buffer"], data)
+ * 
+*/
+    __pyx_r = 1;
+    goto __pyx_L0;
+
+    /* "cityhash.pyx":101
+ *         length[0] = PyBytes_GET_SIZE(data)
+ *         return 0
+ *     if PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
+ *         PyObject_GetBuffer(data, buf, PyBUF_SIMPLE)
+ *         ptr[0] = <const char*>buf.buf
+*/
+  }
+
+  /* "cityhash.pyx":106
+ *         length[0] = buf.len
+ *         return 1
+ *     raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 106, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_5);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 106, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 106, __pyx_L1_error);
+  __pyx_t_6 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_5, __pyx_v_data); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 106, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+  __Pyx_Raise(__pyx_t_6, 0, 0, 0);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __PYX_ERR(0, 106, __pyx_L1_error)
+
+  /* "cityhash.pyx":87
+ * 
+ * 
+ * cdef inline int _get_input(object data, Py_buffer* buf, const char** ptr,             # <<<<<<<<<<<<<<
+ *                            Py_ssize_t* length) except -1:
+ *     """Point ptr and length at the bytes to hash.
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_6);
+  __Pyx_AddTraceback("cityhash._get_input", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
+  __pyx_L0:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "cityhash.pyx":109
+ * 
+ * 
+ * cdef inline int _check_seed128(object seed) except -1:             # <<<<<<<<<<<<<<
+ *     """Accept exactly int for 128-bit seeds.
+ * 
+*/
+
+static CYTHON_INLINE int __pyx_f_8cityhash__check_seed128(PyObject *__pyx_v_seed) {
+  int __pyx_r;
+  __Pyx_RefNannyDeclarations
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
+  PyObject *__pyx_t_4 = NULL;
+  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_6 = NULL;
+  size_t __pyx_t_7;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("_check_seed128", 0);
+
+  /* "cityhash.pyx":116
+ *     whose meaning differs between Cython versions.
+ *     """
+ *     if type(seed) is not int:             # <<<<<<<<<<<<<<
+ *         raise TypeError(
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %
+*/
+  __pyx_t_1 = (((PyObject *)Py_TYPE(__pyx_v_seed)) != ((PyObject *)(&PyLong_Type)));
+  if (unlikely(__pyx_t_1)) {
+
+    /* "cityhash.pyx":117
+ *     """
+ *     if type(seed) is not int:
+ *         raise TypeError(             # <<<<<<<<<<<<<<
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %
+ *             type(seed).__name__)
+*/
+    __pyx_t_3 = NULL;
+    __Pyx_INCREF(__pyx_builtin_TypeError);
+    __pyx_t_4 = __pyx_builtin_TypeError; 
+
+    /* "cityhash.pyx":119
+ *         raise TypeError(
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %
+ *             type(seed).__name__)             # <<<<<<<<<<<<<<
+ *     return 0
+ * 
+*/
+    __pyx_t_5 = __Pyx_PyObject_GetAttrStr(((PyObject *)Py_TYPE(__pyx_v_seed)), __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 119, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_5);
+
+    /* "cityhash.pyx":118
+ *     if type(seed) is not int:
+ *         raise TypeError(
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %             # <<<<<<<<<<<<<<
+ *             type(seed).__name__)
+ *     return 0
+*/
+    __pyx_t_6 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_Argument_seed_has_incorrect_type, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 118, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+    __pyx_t_7 = 1;
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_t_6};
+      __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 117, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+    }
+    __Pyx_Raise(__pyx_t_2, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __PYX_ERR(0, 117, __pyx_L1_error)
+
+    /* "cityhash.pyx":116
+ *     whose meaning differs between Cython versions.
+ *     """
+ *     if type(seed) is not int:             # <<<<<<<<<<<<<<
+ *         raise TypeError(
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %
+*/
+  }
+
+  /* "cityhash.pyx":120
+ *             "Argument 'seed' has incorrect type (expected int, got %s)" %
+ *             type(seed).__name__)
+ *     return 0             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  __pyx_r = 0;
+  goto __pyx_L0;
+
+  /* "cityhash.pyx":109
+ * 
+ * 
+ * cdef inline int _check_seed128(object seed) except -1:             # <<<<<<<<<<<<<<
+ *     """Accept exactly int for 128-bit seeds.
+ * 
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
+  __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_6);
+  __Pyx_AddTraceback("cityhash._check_seed128", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = -1;
+  __pyx_L0:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "cityhash.pyx":123
  * 
  * 
  * def CityHash32(data) -> int:             # <<<<<<<<<<<<<<
@@ -2897,7 +3216,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_CityHash32, "CityHash32(data) -> int\n\nObtain a 32-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8cityhash_CityHash32, "CityHash32(data) -> int\n\nObtain a 32-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 32-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8cityhash_1CityHash32 = {"CityHash32", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_1CityHash32, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_CityHash32};
 static PyObject *__pyx_pw_8cityhash_1CityHash32(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -2929,32 +3248,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 86, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 123, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 86, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 123, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash32", 0) < 0) __PYX_ERR(0, 86, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash32", 0) < 0) __PYX_ERR(0, 123, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash32", 1, 1, 1, i); __PYX_ERR(0, 86, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash32", 1, 1, 1, i); __PYX_ERR(0, 123, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 86, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 123, __pyx_L3_error)
     }
     __pyx_v_data = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash32", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 86, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash32", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 123, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -2978,185 +3297,80 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_8cityhash_CityHash32(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data) {
   Py_buffer __pyx_v_buf;
   uint32 __pyx_v_result;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  char const *__pyx_t_2;
-  int __pyx_t_3;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_2 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash32", 0);
 
-  /* "cityhash.pyx":97
- *     cdef uint32 result
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":137
+ *     cdef bint release
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash32(ptr, length)
+ *     if release:
 */
-  __pyx_v_encoding_size = 0;
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 137, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
-  /* "cityhash.pyx":99
- *     cdef Py_ssize_t encoding_size = 0
+  /* "cityhash.pyx":138
  * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash32(encoding, encoding_size)
-*/
-  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":100
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash32(encoding, encoding_size)
- *     elif PyBytes_Check(data):
-*/
-    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 100, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_2;
-
-    /* "cityhash.pyx":101
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash32(encoding, encoding_size)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash32(
-*/
-    __pyx_v_result = CityHash32(__pyx_v_encoding, __pyx_v_encoding_size);
-
-    /* "cityhash.pyx":99
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash32(encoding, encoding_size)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":102
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash32(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash32(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":103
- *         result = c_Hash32(encoding, encoding_size)
- *     elif PyBytes_Check(data):
- *         result = c_Hash32(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
-*/
-    __pyx_v_result = CityHash32(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data));
-
-    /* "cityhash.pyx":102
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash32(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash32(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":106
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash32(<const char*>buf.buf, buf.len)
-*/
-  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_1)) {
-
-    /* "cityhash.pyx":107
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash32(<const char*>buf.buf, buf.len)
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash32(ptr, length)             # <<<<<<<<<<<<<<
+ *     if release:
  *         PyBuffer_Release(&buf)
 */
-    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 107, __pyx_L1_error)
+  __pyx_v_result = CityHash32(__pyx_v_ptr, __pyx_v_length);
 
-    /* "cityhash.pyx":108
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash32(<const char*>buf.buf, buf.len)             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":139
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash32(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
  *         PyBuffer_Release(&buf)
- *     else:
+ *     return result
 */
-    __pyx_v_result = CityHash32(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len);
+  if (__pyx_v_release) {
 
-    /* "cityhash.pyx":109
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash32(<const char*>buf.buf, buf.len)
+    /* "cityhash.pyx":140
+ *     result = c_Hash32(ptr, length)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":106
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash32(<const char*>buf.buf, buf.len)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":111
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     return result
  * 
 */
-  /*else*/ {
-    __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 111, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 111, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 111, __pyx_L1_error);
-    __pyx_t_5 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_4, __pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 111, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_Raise(__pyx_t_5, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __PYX_ERR(0, 111, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":112
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":139
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash32(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     return result
+*/
+  }
+
+  /* "cityhash.pyx":141
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     return result             # <<<<<<<<<<<<<<
  * 
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_5 = __Pyx_PyLong_From_uint32_t(__pyx_v_result); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 112, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  if (!(likely(PyLong_CheckExact(__pyx_t_5)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_5))) __PYX_ERR(0, 112, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_5);
-  __pyx_t_5 = 0;
+  __pyx_t_2 = __Pyx_PyLong_From_uint32_t(__pyx_v_result); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (!(likely(PyLong_CheckExact(__pyx_t_2)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_2))) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":86
+  /* "cityhash.pyx":123
  * 
  * 
  * def CityHash32(data) -> int:             # <<<<<<<<<<<<<<
@@ -3166,8 +3380,7 @@ static PyObject *__pyx_pf_8cityhash_CityHash32(CYTHON_UNUSED PyObject *__pyx_sel
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_2);
   __Pyx_AddTraceback("cityhash.CityHash32", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -3176,7 +3389,7 @@ static PyObject *__pyx_pf_8cityhash_CityHash32(CYTHON_UNUSED PyObject *__pyx_sel
   return __pyx_r;
 }
 
-/* "cityhash.pyx":115
+/* "cityhash.pyx":144
  * 
  * 
  * def CityHash64(data) -> int:             # <<<<<<<<<<<<<<
@@ -3192,7 +3405,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_2CityHash64, "CityHash64(data) -> int\n\nObtain a 64-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8cityhash_2CityHash64, "CityHash64(data) -> int\n\nObtain a 64-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8cityhash_3CityHash64 = {"CityHash64", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_3CityHash64, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_2CityHash64};
 static PyObject *__pyx_pw_8cityhash_3CityHash64(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3224,32 +3437,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 115, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 144, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 115, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64", 0) < 0) __PYX_ERR(0, 115, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64", 0) < 0) __PYX_ERR(0, 144, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64", 1, 1, 1, i); __PYX_ERR(0, 115, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64", 1, 1, 1, i); __PYX_ERR(0, 144, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 115, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
     }
     __pyx_v_data = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash64", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 115, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash64", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 144, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3273,185 +3486,80 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_8cityhash_2CityHash64(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data) {
   Py_buffer __pyx_v_buf;
   uint64 __pyx_v_result;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  char const *__pyx_t_2;
-  int __pyx_t_3;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_2 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash64", 0);
 
-  /* "cityhash.pyx":126
- *     cdef uint64 result
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":158
+ *     cdef bint release
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash64(ptr, length)
+ *     if release:
 */
-  __pyx_v_encoding_size = 0;
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 158, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
-  /* "cityhash.pyx":128
- *     cdef Py_ssize_t encoding_size = 0
+  /* "cityhash.pyx":159
  * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64(encoding, encoding_size)
-*/
-  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":129
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash64(encoding, encoding_size)
- *     elif PyBytes_Check(data):
-*/
-    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 129, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_2;
-
-    /* "cityhash.pyx":130
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64(encoding, encoding_size)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash64(
-*/
-    __pyx_v_result = CityHash64(__pyx_v_encoding, __pyx_v_encoding_size);
-
-    /* "cityhash.pyx":128
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64(encoding, encoding_size)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":131
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":132
- *         result = c_Hash64(encoding, encoding_size)
- *     elif PyBytes_Check(data):
- *         result = c_Hash64(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
-*/
-    __pyx_v_result = CityHash64(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data));
-
-    /* "cityhash.pyx":131
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":135
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64(<const char*>buf.buf, buf.len)
-*/
-  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_1)) {
-
-    /* "cityhash.pyx":136
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash64(<const char*>buf.buf, buf.len)
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64(ptr, length)             # <<<<<<<<<<<<<<
+ *     if release:
  *         PyBuffer_Release(&buf)
 */
-    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 136, __pyx_L1_error)
+  __pyx_v_result = CityHash64(__pyx_v_ptr, __pyx_v_length);
 
-    /* "cityhash.pyx":137
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64(<const char*>buf.buf, buf.len)             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":160
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
  *         PyBuffer_Release(&buf)
- *     else:
+ *     return result
 */
-    __pyx_v_result = CityHash64(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len);
+  if (__pyx_v_release) {
 
-    /* "cityhash.pyx":138
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64(<const char*>buf.buf, buf.len)
+    /* "cityhash.pyx":161
+ *     result = c_Hash64(ptr, length)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":135
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64(<const char*>buf.buf, buf.len)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":140
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     return result
  * 
 */
-  /*else*/ {
-    __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 140, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 140, __pyx_L1_error);
-    __pyx_t_5 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_4, __pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_Raise(__pyx_t_5, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __PYX_ERR(0, 140, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":141
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":160
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     return result
+*/
+  }
+
+  /* "cityhash.pyx":162
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     return result             # <<<<<<<<<<<<<<
  * 
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_5 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 141, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  if (!(likely(PyLong_CheckExact(__pyx_t_5)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_5))) __PYX_ERR(0, 141, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_5);
-  __pyx_t_5 = 0;
+  __pyx_t_2 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (!(likely(PyLong_CheckExact(__pyx_t_2)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_2))) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":115
+  /* "cityhash.pyx":144
  * 
  * 
  * def CityHash64(data) -> int:             # <<<<<<<<<<<<<<
@@ -3461,8 +3569,7 @@ static PyObject *__pyx_pf_8cityhash_2CityHash64(CYTHON_UNUSED PyObject *__pyx_se
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_2);
   __Pyx_AddTraceback("cityhash.CityHash64", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -3471,7 +3578,7 @@ static PyObject *__pyx_pf_8cityhash_2CityHash64(CYTHON_UNUSED PyObject *__pyx_se
   return __pyx_r;
 }
 
-/* "cityhash.pyx":144
+/* "cityhash.pyx":165
  * 
  * 
  * def CityHash64WithSeed(data, uint64 seed=0ULL) -> int:             # <<<<<<<<<<<<<<
@@ -3487,7 +3594,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_4CityHash64WithSeed, "CityHash64WithSeed(data, uint64 seed=0) -> int\n\nObtain a 64-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
+PyDoc_STRVAR(__pyx_doc_8cityhash_4CityHash64WithSeed, "CityHash64WithSeed(data, uint64 seed=0) -> int\n\nObtain a 64-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous\n:raises OverflowError: if seed cannot be converted to unsigned int64");
 static PyMethodDef __pyx_mdef_8cityhash_5CityHash64WithSeed = {"CityHash64WithSeed", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_5CityHash64WithSeed, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_4CityHash64WithSeed};
 static PyObject *__pyx_pw_8cityhash_5CityHash64WithSeed(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3520,48 +3627,48 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_seed,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 144, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 165, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 144, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 165, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 165, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64WithSeed", 0) < 0) __PYX_ERR(0, 144, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64WithSeed", 0) < 0) __PYX_ERR(0, 165, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64WithSeed", 0, 1, 2, i); __PYX_ERR(0, 144, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64WithSeed", 0, 1, 2, i); __PYX_ERR(0, 165, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 144, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 165, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 165, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
     }
     __pyx_v_data = values[0];
     if (values[1]) {
-      __pyx_v_seed = __Pyx_PyLong_As_uint64_t(values[1]); if (unlikely((__pyx_v_seed == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L3_error)
+      __pyx_v_seed = __Pyx_PyLong_As_uint64_t(values[1]); if (unlikely((__pyx_v_seed == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 165, __pyx_L3_error)
     } else {
       __pyx_v_seed = ((uint64)0ULL);
     }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash64WithSeed", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 144, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash64WithSeed", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 165, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3585,185 +3692,80 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_8cityhash_4CityHash64WithSeed(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data, uint64 __pyx_v_seed) {
   Py_buffer __pyx_v_buf;
   uint64 __pyx_v_result;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  char const *__pyx_t_2;
-  int __pyx_t_3;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_2 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash64WithSeed", 0);
 
-  /* "cityhash.pyx":157
- *     cdef uint64 result
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":181
+ *     cdef bint release
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash64WithSeed(ptr, length, seed)
+ *     if release:
 */
-  __pyx_v_encoding_size = 0;
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 181, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
-  /* "cityhash.pyx":159
- *     cdef Py_ssize_t encoding_size = 0
+  /* "cityhash.pyx":182
  * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
-*/
-  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":160
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
- *     elif PyBytes_Check(data):
-*/
-    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 160, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_2;
-
-    /* "cityhash.pyx":161
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash64WithSeed(
-*/
-    __pyx_v_result = CityHash64WithSeed(__pyx_v_encoding, __pyx_v_encoding_size, __pyx_v_seed);
-
-    /* "cityhash.pyx":159
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":162
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeed(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":163
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
- *     elif PyBytes_Check(data):
- *         result = c_Hash64WithSeed(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed)
-*/
-    __pyx_v_result = CityHash64WithSeed(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data), __pyx_v_seed);
-
-    /* "cityhash.pyx":162
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeed(encoding, encoding_size, seed)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeed(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":166
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeed(<const char*>buf.buf, buf.len, seed)
-*/
-  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_1)) {
-
-    /* "cityhash.pyx":167
- *             PyBytes_GET_SIZE(data), seed)
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeed(<const char*>buf.buf, buf.len, seed)
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeed(ptr, length, seed)             # <<<<<<<<<<<<<<
+ *     if release:
  *         PyBuffer_Release(&buf)
 */
-    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 167, __pyx_L1_error)
+  __pyx_v_result = CityHash64WithSeed(__pyx_v_ptr, __pyx_v_length, __pyx_v_seed);
 
-    /* "cityhash.pyx":168
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeed(<const char*>buf.buf, buf.len, seed)             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":183
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeed(ptr, length, seed)
+ *     if release:             # <<<<<<<<<<<<<<
  *         PyBuffer_Release(&buf)
- *     else:
+ *     return result
 */
-    __pyx_v_result = CityHash64WithSeed(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len, __pyx_v_seed);
+  if (__pyx_v_release) {
 
-    /* "cityhash.pyx":169
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeed(<const char*>buf.buf, buf.len, seed)
+    /* "cityhash.pyx":184
+ *     result = c_Hash64WithSeed(ptr, length, seed)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":166
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeed(<const char*>buf.buf, buf.len, seed)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":171
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     return result
  * 
 */
-  /*else*/ {
-    __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 171, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 171, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 171, __pyx_L1_error);
-    __pyx_t_5 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_4, __pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 171, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_Raise(__pyx_t_5, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __PYX_ERR(0, 171, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":172
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":183
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeed(ptr, length, seed)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     return result
+*/
+  }
+
+  /* "cityhash.pyx":185
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     return result             # <<<<<<<<<<<<<<
  * 
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_5 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 172, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  if (!(likely(PyLong_CheckExact(__pyx_t_5)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_5))) __PYX_ERR(0, 172, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_5);
-  __pyx_t_5 = 0;
+  __pyx_t_2 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (!(likely(PyLong_CheckExact(__pyx_t_2)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_2))) __PYX_ERR(0, 185, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":144
+  /* "cityhash.pyx":165
  * 
  * 
  * def CityHash64WithSeed(data, uint64 seed=0ULL) -> int:             # <<<<<<<<<<<<<<
@@ -3773,8 +3775,7 @@ static PyObject *__pyx_pf_8cityhash_4CityHash64WithSeed(CYTHON_UNUSED PyObject *
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_2);
   __Pyx_AddTraceback("cityhash.CityHash64WithSeed", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -3783,7 +3784,7 @@ static PyObject *__pyx_pf_8cityhash_4CityHash64WithSeed(CYTHON_UNUSED PyObject *
   return __pyx_r;
 }
 
-/* "cityhash.pyx":175
+/* "cityhash.pyx":188
  * 
  * 
  * def CityHash64WithSeeds(data, uint64 seed0=0LL, uint64 seed1=0LL) -> int:             # <<<<<<<<<<<<<<
@@ -3799,7 +3800,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_6CityHash64WithSeeds, "CityHash64WithSeeds(data, uint64 seed0=0, uint64 seed1=0) -> int\n\nObtain a 64-bit hash using two seeds.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed0: first seed (a 64-bit integer, defaults to 0)\n:param seed1: second seed (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8cityhash_6CityHash64WithSeeds, "CityHash64WithSeeds(data, uint64 seed0=0, uint64 seed1=0) -> int\n\nObtain a 64-bit hash using two seeds.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed0: first seed (a 64-bit integer, defaults to 0)\n:param seed1: second seed (a 64-bit integer, defaults to 0)\n:return: an integer representing a 64-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8cityhash_7CityHash64WithSeeds = {"CityHash64WithSeeds", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_7CityHash64WithSeeds, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_6CityHash64WithSeeds};
 static PyObject *__pyx_pw_8cityhash_7CityHash64WithSeeds(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -3833,61 +3834,61 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_seed0,&__pyx_mstate_global->__pyx_n_u_seed1,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 175, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 188, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 188, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 188, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 188, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64WithSeeds", 0) < 0) __PYX_ERR(0, 175, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash64WithSeeds", 0) < 0) __PYX_ERR(0, 188, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64WithSeeds", 0, 1, 3, i); __PYX_ERR(0, 175, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash64WithSeeds", 0, 1, 3, i); __PYX_ERR(0, 188, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 188, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 188, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 175, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 188, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
     }
     __pyx_v_data = values[0];
     if (values[1]) {
-      __pyx_v_seed0 = __Pyx_PyLong_As_uint64_t(values[1]); if (unlikely((__pyx_v_seed0 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 175, __pyx_L3_error)
+      __pyx_v_seed0 = __Pyx_PyLong_As_uint64_t(values[1]); if (unlikely((__pyx_v_seed0 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 188, __pyx_L3_error)
     } else {
       __pyx_v_seed0 = ((uint64)0LL);
     }
     if (values[2]) {
-      __pyx_v_seed1 = __Pyx_PyLong_As_uint64_t(values[2]); if (unlikely((__pyx_v_seed1 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 175, __pyx_L3_error)
+      __pyx_v_seed1 = __Pyx_PyLong_As_uint64_t(values[2]); if (unlikely((__pyx_v_seed1 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 188, __pyx_L3_error)
     } else {
       __pyx_v_seed1 = ((uint64)0LL);
     }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash64WithSeeds", 0, 1, 3, __pyx_nargs); __PYX_ERR(0, 175, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash64WithSeeds", 0, 1, 3, __pyx_nargs); __PYX_ERR(0, 188, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3911,185 +3912,80 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_8cityhash_6CityHash64WithSeeds(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data, uint64 __pyx_v_seed0, uint64 __pyx_v_seed1) {
   Py_buffer __pyx_v_buf;
   uint64 __pyx_v_result;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  char const *__pyx_t_2;
-  int __pyx_t_3;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_2 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash64WithSeeds", 0);
 
-  /* "cityhash.pyx":188
- *     cdef uint64 result
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":204
+ *     cdef bint release
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash64WithSeeds(ptr, length, seed0, seed1)
+ *     if release:
 */
-  __pyx_v_encoding_size = 0;
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
-  /* "cityhash.pyx":190
- *     cdef Py_ssize_t encoding_size = 0
+  /* "cityhash.pyx":205
  * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
-*/
-  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":191
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
- *     elif PyBytes_Check(data):
-*/
-    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 191, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_2;
-
-    /* "cityhash.pyx":192
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash64WithSeeds(
-*/
-    __pyx_v_result = CityHash64WithSeeds(__pyx_v_encoding, __pyx_v_encoding_size, __pyx_v_seed0, __pyx_v_seed1);
-
-    /* "cityhash.pyx":190
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":193
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeeds(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":194
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
- *     elif PyBytes_Check(data):
- *         result = c_Hash64WithSeeds(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed0, seed1)
-*/
-    __pyx_v_result = CityHash64WithSeeds(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data), __pyx_v_seed0, __pyx_v_seed1);
-
-    /* "cityhash.pyx":193
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash64WithSeeds(encoding, encoding_size, seed0, seed1)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeeds(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":197
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed0, seed1)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeeds(<const char*>buf.buf, buf.len, seed0, seed1)
-*/
-  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_1)) {
-
-    /* "cityhash.pyx":198
- *             PyBytes_GET_SIZE(data), seed0, seed1)
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash64WithSeeds(<const char*>buf.buf, buf.len, seed0, seed1)
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeeds(ptr, length, seed0, seed1)             # <<<<<<<<<<<<<<
+ *     if release:
  *         PyBuffer_Release(&buf)
 */
-    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 198, __pyx_L1_error)
+  __pyx_v_result = CityHash64WithSeeds(__pyx_v_ptr, __pyx_v_length, __pyx_v_seed0, __pyx_v_seed1);
 
-    /* "cityhash.pyx":199
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeeds(<const char*>buf.buf, buf.len, seed0, seed1)             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":206
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeeds(ptr, length, seed0, seed1)
+ *     if release:             # <<<<<<<<<<<<<<
  *         PyBuffer_Release(&buf)
- *     else:
+ *     return result
 */
-    __pyx_v_result = CityHash64WithSeeds(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len, __pyx_v_seed0, __pyx_v_seed1);
+  if (__pyx_v_release) {
 
-    /* "cityhash.pyx":200
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeeds(<const char*>buf.buf, buf.len, seed0, seed1)
+    /* "cityhash.pyx":207
+ *     result = c_Hash64WithSeeds(ptr, length, seed0, seed1)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":197
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), seed0, seed1)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash64WithSeeds(<const char*>buf.buf, buf.len, seed0, seed1)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":202
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     return result
  * 
 */
-  /*else*/ {
-    __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 202, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 202, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 202, __pyx_L1_error);
-    __pyx_t_5 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_4, __pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 202, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_Raise(__pyx_t_5, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __PYX_ERR(0, 202, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":203
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":206
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash64WithSeeds(ptr, length, seed0, seed1)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     return result
+*/
+  }
+
+  /* "cityhash.pyx":208
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     return result             # <<<<<<<<<<<<<<
  * 
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_5 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 203, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  if (!(likely(PyLong_CheckExact(__pyx_t_5)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_5))) __PYX_ERR(0, 203, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_5);
-  __pyx_t_5 = 0;
+  __pyx_t_2 = __Pyx_PyLong_From_uint64_t(__pyx_v_result); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 208, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (!(likely(PyLong_CheckExact(__pyx_t_2)) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_2))) __PYX_ERR(0, 208, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_2);
+  __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":175
+  /* "cityhash.pyx":188
  * 
  * 
  * def CityHash64WithSeeds(data, uint64 seed0=0LL, uint64 seed1=0LL) -> int:             # <<<<<<<<<<<<<<
@@ -4099,8 +3995,7 @@ static PyObject *__pyx_pf_8cityhash_6CityHash64WithSeeds(CYTHON_UNUSED PyObject 
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_2);
   __Pyx_AddTraceback("cityhash.CityHash64WithSeeds", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -4109,7 +4004,7 @@ static PyObject *__pyx_pf_8cityhash_6CityHash64WithSeeds(CYTHON_UNUSED PyObject 
   return __pyx_r;
 }
 
-/* "cityhash.pyx":206
+/* "cityhash.pyx":211
  * 
  * 
  * def CityHash128(data) -> int:             # <<<<<<<<<<<<<<
@@ -4125,7 +4020,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_8CityHash128, "CityHash128(data) -> int\n\nObtain a 128-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8cityhash_8CityHash128, "CityHash128(data) -> int\n\nObtain a 128-bit hash from input data.\n\n:param data: input data (string, bytes, or buffer object)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8cityhash_9CityHash128 = {"CityHash128", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_9CityHash128, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_8CityHash128};
 static PyObject *__pyx_pw_8cityhash_9CityHash128(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -4157,32 +4052,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 206, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 211, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 206, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 211, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash128", 0) < 0) __PYX_ERR(0, 206, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash128", 0) < 0) __PYX_ERR(0, 211, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash128", 1, 1, 1, i); __PYX_ERR(0, 206, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash128", 1, 1, 1, i); __PYX_ERR(0, 211, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 206, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 211, __pyx_L3_error)
     }
     __pyx_v_data = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash128", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 206, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash128", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 211, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4206,202 +4101,98 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_8cityhash_8CityHash128(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data) {
   Py_buffer __pyx_v_buf;
   std::pair<uint64,uint64>  __pyx_v_result;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_v_first = NULL;
   PyObject *__pyx_v_second = NULL;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  char const *__pyx_t_2;
-  int __pyx_t_3;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
+  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_3 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash128", 0);
 
-  /* "cityhash.pyx":217
- *     cdef pair[uint64, uint64] result
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+  /* "cityhash.pyx":225
+ *     cdef bint release
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash128(ptr, length)
+ *     if release:
 */
-  __pyx_v_encoding_size = 0;
-
-  /* "cityhash.pyx":219
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128(encoding, encoding_size)
-*/
-  __pyx_t_1 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":220
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash128(encoding, encoding_size)
- *     elif PyBytes_Check(data):
-*/
-    __pyx_t_2 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_2 == ((char const *)0))) __PYX_ERR(0, 220, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_2;
-
-    /* "cityhash.pyx":221
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128(encoding, encoding_size)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash128(
-*/
-    __pyx_v_result = CityHash128(__pyx_v_encoding, __pyx_v_encoding_size);
-
-    /* "cityhash.pyx":219
- *     cdef Py_ssize_t encoding_size = 0
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128(encoding, encoding_size)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":222
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash128(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_1 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_1) {
-
-    /* "cityhash.pyx":223
- *         result = c_Hash128(encoding, encoding_size)
- *     elif PyBytes_Check(data):
- *         result = c_Hash128(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
-*/
-    __pyx_v_result = CityHash128(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data));
-
-    /* "cityhash.pyx":222
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128(encoding, encoding_size)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash128(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 225, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
   /* "cityhash.pyx":226
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128(<const char*>buf.buf, buf.len)
-*/
-  __pyx_t_1 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_1)) {
-
-    /* "cityhash.pyx":227
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash128(<const char*>buf.buf, buf.len)
+ * 
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128(ptr, length)             # <<<<<<<<<<<<<<
+ *     if release:
  *         PyBuffer_Release(&buf)
 */
-    __pyx_t_3 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_3 == ((int)-1))) __PYX_ERR(0, 227, __pyx_L1_error)
+  __pyx_v_result = CityHash128(__pyx_v_ptr, __pyx_v_length);
+
+  /* "cityhash.pyx":227
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     first = <object>PyLong_FromUnsignedLongLong(result.first)
+*/
+  if (__pyx_v_release) {
 
     /* "cityhash.pyx":228
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128(<const char*>buf.buf, buf.len)             # <<<<<<<<<<<<<<
- *         PyBuffer_Release(&buf)
- *     else:
-*/
-    __pyx_v_result = CityHash128(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len);
-
-    /* "cityhash.pyx":229
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128(<const char*>buf.buf, buf.len)
+ *     result = c_Hash128(ptr, length)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":226
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data))
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128(<const char*>buf.buf, buf.len)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":231
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
 */
-  /*else*/ {
-    __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 231, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 231, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 231, __pyx_L1_error);
-    __pyx_t_5 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_4, __pyx_v_data); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 231, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_Raise(__pyx_t_5, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __PYX_ERR(0, 231, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":232
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":227
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128(ptr, length)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     first = <object>PyLong_FromUnsignedLongLong(result.first)
+*/
+  }
+
+  /* "cityhash.pyx":229
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)             # <<<<<<<<<<<<<<
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
  *     return (first << 64ULL) + second
 */
-  __pyx_t_5 = PyLong_FromUnsignedLongLong(__pyx_v_result.first); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 232, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_4 = __pyx_t_5;
-  __Pyx_INCREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_v_first = __pyx_t_4;
-  __pyx_t_4 = 0;
+  __pyx_t_2 = PyLong_FromUnsignedLongLong(__pyx_v_result.first); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 229, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __pyx_t_2;
+  __Pyx_INCREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_v_first = __pyx_t_3;
+  __pyx_t_3 = 0;
 
-  /* "cityhash.pyx":233
- *         raise _type_error("data", ["basestring", "buffer"], data)
+  /* "cityhash.pyx":230
+ *         PyBuffer_Release(&buf)
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)             # <<<<<<<<<<<<<<
  *     return (first << 64ULL) + second
  * 
 */
-  __pyx_t_4 = PyLong_FromUnsignedLongLong(__pyx_v_result.second); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 233, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = __pyx_t_4;
-  __Pyx_INCREF(__pyx_t_5);
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_v_second = __pyx_t_5;
-  __pyx_t_5 = 0;
+  __pyx_t_3 = PyLong_FromUnsignedLongLong(__pyx_v_result.second); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 230, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_2 = __pyx_t_3;
+  __Pyx_INCREF(__pyx_t_2);
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_v_second = __pyx_t_2;
+  __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":234
+  /* "cityhash.pyx":231
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
  *     return (first << 64ULL) + second             # <<<<<<<<<<<<<<
@@ -4409,17 +4200,17 @@ static PyObject *__pyx_pf_8cityhash_8CityHash128(CYTHON_UNUSED PyObject *__pyx_s
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_5 = PyNumber_Lshift(__pyx_v_first, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 234, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_4 = PyNumber_Add(__pyx_t_5, __pyx_v_second); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 234, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  if (!(likely(PyLong_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_4))) __PYX_ERR(0, 234, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_4);
-  __pyx_t_4 = 0;
+  __pyx_t_2 = PyNumber_Lshift(__pyx_v_first, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = PyNumber_Add(__pyx_t_2, __pyx_v_second); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 231, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  if (!(likely(PyLong_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_3))) __PYX_ERR(0, 231, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_3);
+  __pyx_t_3 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":206
+  /* "cityhash.pyx":211
  * 
  * 
  * def CityHash128(data) -> int:             # <<<<<<<<<<<<<<
@@ -4429,8 +4220,8 @@ static PyObject *__pyx_pf_8cityhash_8CityHash128(CYTHON_UNUSED PyObject *__pyx_s
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_3);
   __Pyx_AddTraceback("cityhash.CityHash128", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -4441,10 +4232,10 @@ static PyObject *__pyx_pf_8cityhash_8CityHash128(CYTHON_UNUSED PyObject *__pyx_s
   return __pyx_r;
 }
 
-/* "cityhash.pyx":237
+/* "cityhash.pyx":234
  * 
  * 
- * def CityHash128WithSeed(data, seed: int = 0L) -> int:             # <<<<<<<<<<<<<<
+ * def CityHash128WithSeed(data, seed=0) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 128-bit hash using a seed.
  * 
 */
@@ -4457,7 +4248,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_8cityhash_10CityHash128WithSeed, "CityHash128WithSeed(data, int seed: int = 0) -> int\n\nObtain a 128-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (defaults to 0)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises ValueError: if input buffer is not C-contiguous");
+PyDoc_STRVAR(__pyx_doc_8cityhash_10CityHash128WithSeed, "CityHash128WithSeed(data, seed=0) -> int\n\nObtain a 128-bit hash using a seed.\n\n:param data: input data (string, bytes, or buffer object)\n:param seed: seed value (defaults to 0)\n:return: an integer representing a 128-bit hash of the input\n:raises TypeError: if data is not of one of input types\n:raises BufferError: if input buffer is not C-contiguous");
 static PyMethodDef __pyx_mdef_8cityhash_11CityHash128WithSeed = {"CityHash128WithSeed", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_8cityhash_11CityHash128WithSeed, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_8cityhash_10CityHash128WithSeed};
 static PyObject *__pyx_pw_8cityhash_11CityHash128WithSeed(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -4490,46 +4281,46 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data,&__pyx_mstate_global->__pyx_n_u_seed,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 237, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 234, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 237, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 234, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 237, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 234, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash128WithSeed", 0) < 0) __PYX_ERR(0, 237, __pyx_L3_error)
-      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_int_0L));
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "CityHash128WithSeed", 0) < 0) __PYX_ERR(0, 234, __pyx_L3_error)
+      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject *)__pyx_mstate_global->__pyx_int_0));
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash128WithSeed", 0, 1, 2, i); __PYX_ERR(0, 237, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("CityHash128WithSeed", 0, 1, 2, i); __PYX_ERR(0, 234, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 237, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 234, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 237, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 234, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
-      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject*)__pyx_mstate_global->__pyx_int_0L));
+      if (!values[1]) values[1] = __Pyx_NewRef(((PyObject *)__pyx_mstate_global->__pyx_int_0));
     }
     __pyx_v_data = values[0];
-    __pyx_v_seed = ((PyObject*)values[1]);
+    __pyx_v_seed = values[1];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("CityHash128WithSeed", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 237, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("CityHash128WithSeed", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 234, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4540,22 +4331,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_seed), (&PyLong_Type), 0, "seed", 2))) __PYX_ERR(0, 237, __pyx_L1_error)
   __pyx_r = __pyx_pf_8cityhash_10CityHash128WithSeed(__pyx_self, __pyx_v_data, __pyx_v_seed);
 
   /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __pyx_r = NULL;
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
     Py_XDECREF(values[__pyx_temp]);
   }
-  goto __pyx_L7_cleaned_up;
-  __pyx_L0:;
-  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
-    Py_XDECREF(values[__pyx_temp]);
-  }
-  __pyx_L7_cleaned_up:;
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
@@ -4564,255 +4345,160 @@ static PyObject *__pyx_pf_8cityhash_10CityHash128WithSeed(CYTHON_UNUSED PyObject
   Py_buffer __pyx_v_buf;
   std::pair<uint64,uint64>  __pyx_v_result;
   std::pair<uint64,uint64>  __pyx_v_tseed;
-  char const *__pyx_v_encoding;
-  Py_ssize_t __pyx_v_encoding_size;
+  char const *__pyx_v_ptr;
+  Py_ssize_t __pyx_v_length;
+  int __pyx_v_release;
   PyObject *__pyx_v_first = NULL;
   PyObject *__pyx_v_second = NULL;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  uint64 __pyx_t_2;
-  int __pyx_t_3;
-  char const *__pyx_t_4;
-  int __pyx_t_5;
-  PyObject *__pyx_t_6 = NULL;
+  int __pyx_t_1;
+  PyObject *__pyx_t_2 = NULL;
+  uint64 __pyx_t_3;
+  PyObject *__pyx_t_4 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("CityHash128WithSeed", 0);
 
   /* "cityhash.pyx":250
- *     cdef pair[uint64, uint64] tseed
- *     cdef const char* encoding
- *     cdef Py_ssize_t encoding_size = 0             # <<<<<<<<<<<<<<
+ *     cdef bint release
  * 
+ *     _check_seed128(seed)             # <<<<<<<<<<<<<<
  *     tseed.first = seed >> 64ULL
+ *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
 */
-  __pyx_v_encoding_size = 0;
+  __pyx_t_1 = __pyx_f_8cityhash__check_seed128(__pyx_v_seed); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 250, __pyx_L1_error)
 
-  /* "cityhash.pyx":252
- *     cdef Py_ssize_t encoding_size = 0
+  /* "cityhash.pyx":251
  * 
+ *     _check_seed128(seed)
  *     tseed.first = seed >> 64ULL             # <<<<<<<<<<<<<<
  *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
  * 
 */
-  __pyx_t_1 = PyNumber_Rshift(__pyx_v_seed, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 252, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyLong_As_uint64_t(__pyx_t_1); if (unlikely((__pyx_t_2 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 252, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_v_tseed.first = __pyx_t_2;
+  __pyx_t_2 = PyNumber_Rshift(__pyx_v_seed, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 251, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __Pyx_PyLong_As_uint64_t(__pyx_t_2); if (unlikely((__pyx_t_3 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 251, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_v_tseed.first = __pyx_t_3;
 
-  /* "cityhash.pyx":253
- * 
+  /* "cityhash.pyx":252
+ *     _check_seed128(seed)
  *     tseed.first = seed >> 64ULL
  *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)             # <<<<<<<<<<<<<<
  * 
- *     if PyUnicode_Check(data):
+ *     release = _get_input(data, &buf, &ptr, &length)
 */
-  __pyx_t_1 = PyNumber_And(__pyx_v_seed, __pyx_mstate_global->__pyx_int_0xffffffffffffffffL); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 253, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyLong_As_uint64_t(__pyx_t_1); if (unlikely((__pyx_t_2 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 253, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_v_tseed.second = __pyx_t_2;
+  __pyx_t_2 = PyNumber_And(__pyx_v_seed, __pyx_mstate_global->__pyx_int_0xffffffffffffffffL); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 252, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __Pyx_PyLong_As_uint64_t(__pyx_t_2); if (unlikely((__pyx_t_3 == ((uint64)-1)) && PyErr_Occurred())) __PYX_ERR(0, 252, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_v_tseed.second = __pyx_t_3;
+
+  /* "cityhash.pyx":254
+ *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
+ * 
+ *     release = _get_input(data, &buf, &ptr, &length)             # <<<<<<<<<<<<<<
+ *     result = c_Hash128WithSeed(ptr, length, tseed)
+ *     if release:
+*/
+  __pyx_t_1 = __pyx_f_8cityhash__get_input(__pyx_v_data, (&__pyx_v_buf), (&__pyx_v_ptr), (&__pyx_v_length)); if (unlikely(__pyx_t_1 == ((int)-1))) __PYX_ERR(0, 254, __pyx_L1_error)
+  __pyx_v_release = __pyx_t_1;
 
   /* "cityhash.pyx":255
- *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
  * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128WithSeed(ptr, length, tseed)             # <<<<<<<<<<<<<<
+ *     if release:
+ *         PyBuffer_Release(&buf)
 */
-  __pyx_t_3 = PyUnicode_Check(__pyx_v_data);
-  if (__pyx_t_3) {
+  __pyx_v_result = CityHash128WithSeed(__pyx_v_ptr, __pyx_v_length, __pyx_v_tseed);
 
-    /* "cityhash.pyx":256
- * 
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)             # <<<<<<<<<<<<<<
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
- *     elif PyBytes_Check(data):
+  /* "cityhash.pyx":256
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128WithSeed(ptr, length, tseed)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     first = <object>PyLong_FromUnsignedLongLong(result.first)
 */
-    __pyx_t_4 = PyUnicode_AsUTF8AndSize(__pyx_v_data, (&__pyx_v_encoding_size)); if (unlikely(__pyx_t_4 == ((char const *)0))) __PYX_ERR(0, 256, __pyx_L1_error)
-    __pyx_v_encoding = __pyx_t_4;
+  if (__pyx_v_release) {
 
     /* "cityhash.pyx":257
- *     if PyUnicode_Check(data):
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)             # <<<<<<<<<<<<<<
- *     elif PyBytes_Check(data):
- *         result = c_Hash128WithSeed(
-*/
-    __pyx_v_result = CityHash128WithSeed(__pyx_v_encoding, __pyx_v_encoding_size, __pyx_v_tseed);
-
-    /* "cityhash.pyx":255
- *     tseed.second = seed & ((1ULL << 64ULL) - 1ULL)
- * 
- *     if PyUnicode_Check(data):             # <<<<<<<<<<<<<<
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":258
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash128WithSeed(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-  __pyx_t_3 = PyBytes_Check(__pyx_v_data);
-  if (__pyx_t_3) {
-
-    /* "cityhash.pyx":259
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
- *     elif PyBytes_Check(data):
- *         result = c_Hash128WithSeed(             # <<<<<<<<<<<<<<
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), tseed)
-*/
-    __pyx_v_result = CityHash128WithSeed(((char const *)PyBytes_AS_STRING(__pyx_v_data)), PyBytes_GET_SIZE(__pyx_v_data), __pyx_v_tseed);
-
-    /* "cityhash.pyx":258
- *         encoding = PyUnicode_AsUTF8AndSize(data, &encoding_size)
- *         result = c_Hash128WithSeed(encoding, encoding_size, tseed)
- *     elif PyBytes_Check(data):             # <<<<<<<<<<<<<<
- *         result = c_Hash128WithSeed(
- *             <const char*>PyBytes_AS_STRING(data),
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":262
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), tseed)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128WithSeed(<const char*>buf.buf, buf.len, tseed)
-*/
-  __pyx_t_3 = PyObject_CheckBuffer(__pyx_v_data);
-  if (likely(__pyx_t_3)) {
-
-    /* "cityhash.pyx":263
- *             PyBytes_GET_SIZE(data), tseed)
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)             # <<<<<<<<<<<<<<
- *         result = c_Hash128WithSeed(<const char*>buf.buf, buf.len, tseed)
- *         PyBuffer_Release(&buf)
-*/
-    __pyx_t_5 = PyObject_GetBuffer(__pyx_v_data, (&__pyx_v_buf), PyBUF_SIMPLE); if (unlikely(__pyx_t_5 == ((int)-1))) __PYX_ERR(0, 263, __pyx_L1_error)
-
-    /* "cityhash.pyx":264
- *     elif PyObject_CheckBuffer(data):
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128WithSeed(<const char*>buf.buf, buf.len, tseed)             # <<<<<<<<<<<<<<
- *         PyBuffer_Release(&buf)
- *     else:
-*/
-    __pyx_v_result = CityHash128WithSeed(((char const *)__pyx_v_buf.buf), __pyx_v_buf.len, __pyx_v_tseed);
-
-    /* "cityhash.pyx":265
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128WithSeed(<const char*>buf.buf, buf.len, tseed)
+ *     result = c_Hash128WithSeed(ptr, length, tseed)
+ *     if release:
  *         PyBuffer_Release(&buf)             # <<<<<<<<<<<<<<
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
-*/
-    PyBuffer_Release((&__pyx_v_buf));
-
-    /* "cityhash.pyx":262
- *             <const char*>PyBytes_AS_STRING(data),
- *             PyBytes_GET_SIZE(data), tseed)
- *     elif PyObject_CheckBuffer(data):             # <<<<<<<<<<<<<<
- *         PyObject_GetBuffer(data, &buf, PyBUF_SIMPLE)
- *         result = c_Hash128WithSeed(<const char*>buf.buf, buf.len, tseed)
-*/
-    goto __pyx_L3;
-  }
-
-  /* "cityhash.pyx":267
- *         PyBuffer_Release(&buf)
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)             # <<<<<<<<<<<<<<
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
 */
-  /*else*/ {
-    __pyx_t_1 = PyList_New(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 267, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_basestring);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_1, 0, __pyx_mstate_global->__pyx_n_u_basestring) != (0)) __PYX_ERR(0, 267, __pyx_L1_error);
-    __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_buffer);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_1, 1, __pyx_mstate_global->__pyx_n_u_buffer) != (0)) __PYX_ERR(0, 267, __pyx_L1_error);
-    __pyx_t_6 = __pyx_f_8cityhash__type_error(__pyx_mstate_global->__pyx_n_u_data, __pyx_t_1, __pyx_v_data); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 267, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __Pyx_Raise(__pyx_t_6, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __PYX_ERR(0, 267, __pyx_L1_error)
-  }
-  __pyx_L3:;
+    PyBuffer_Release((&__pyx_v_buf));
 
-  /* "cityhash.pyx":268
- *     else:
- *         raise _type_error("data", ["basestring", "buffer"], data)
+    /* "cityhash.pyx":256
+ *     release = _get_input(data, &buf, &ptr, &length)
+ *     result = c_Hash128WithSeed(ptr, length, tseed)
+ *     if release:             # <<<<<<<<<<<<<<
+ *         PyBuffer_Release(&buf)
+ *     first = <object>PyLong_FromUnsignedLongLong(result.first)
+*/
+  }
+
+  /* "cityhash.pyx":258
+ *     if release:
+ *         PyBuffer_Release(&buf)
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)             # <<<<<<<<<<<<<<
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
  *     return (first << 64ULL) + second
 */
-  __pyx_t_6 = PyLong_FromUnsignedLongLong(__pyx_v_result.first); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 268, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_1 = __pyx_t_6;
-  __Pyx_INCREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_v_first = __pyx_t_1;
-  __pyx_t_1 = 0;
+  __pyx_t_2 = PyLong_FromUnsignedLongLong(__pyx_v_result.first); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 258, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_4 = __pyx_t_2;
+  __Pyx_INCREF(__pyx_t_4);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_v_first = __pyx_t_4;
+  __pyx_t_4 = 0;
 
-  /* "cityhash.pyx":269
- *         raise _type_error("data", ["basestring", "buffer"], data)
+  /* "cityhash.pyx":259
+ *         PyBuffer_Release(&buf)
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)             # <<<<<<<<<<<<<<
  *     return (first << 64ULL) + second
 */
-  __pyx_t_1 = PyLong_FromUnsignedLongLong(__pyx_v_result.second); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 269, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_6 = __pyx_t_1;
-  __Pyx_INCREF(__pyx_t_6);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_v_second = __pyx_t_6;
-  __pyx_t_6 = 0;
+  __pyx_t_4 = PyLong_FromUnsignedLongLong(__pyx_v_result.second); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 259, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_2 = __pyx_t_4;
+  __Pyx_INCREF(__pyx_t_2);
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __pyx_v_second = __pyx_t_2;
+  __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":270
+  /* "cityhash.pyx":260
  *     first = <object>PyLong_FromUnsignedLongLong(result.first)
  *     second = <object>PyLong_FromUnsignedLongLong(result.second)
  *     return (first << 64ULL) + second             # <<<<<<<<<<<<<<
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_6 = PyNumber_Lshift(__pyx_v_first, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 270, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_1 = PyNumber_Add(__pyx_t_6, __pyx_v_second); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 270, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  if (!(likely(PyLong_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_1))) __PYX_ERR(0, 270, __pyx_L1_error)
-  __pyx_r = ((PyObject*)__pyx_t_1);
-  __pyx_t_1 = 0;
+  __pyx_t_2 = PyNumber_Lshift(__pyx_v_first, __pyx_mstate_global->__pyx_int_64L); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 260, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_4 = PyNumber_Add(__pyx_t_2, __pyx_v_second); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 260, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  if (!(likely(PyLong_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("int", __pyx_t_4))) __PYX_ERR(0, 260, __pyx_L1_error)
+  __pyx_r = ((PyObject*)__pyx_t_4);
+  __pyx_t_4 = 0;
   goto __pyx_L0;
 
-  /* "cityhash.pyx":237
+  /* "cityhash.pyx":234
  * 
  * 
- * def CityHash128WithSeed(data, seed: int = 0L) -> int:             # <<<<<<<<<<<<<<
+ * def CityHash128WithSeed(data, seed=0) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 128-bit hash using a seed.
  * 
 */
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_6);
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_4);
   __Pyx_AddTraceback("cityhash.CityHash128WithSeed", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -4956,7 +4642,7 @@ static PyModuleDef_Slot __pyx_moduledef_slots[] = {
   {Py_mod_create, (void*)__pyx_pymod_create},
   {Py_mod_exec, (void*)__pyx_pymod_exec_cityhash},
   #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
-  {Py_mod_gil, Py_MOD_GIL_USED},
+  {Py_mod_gil, Py_MOD_GIL_NOT_USED},
   #endif
   #if PY_VERSION_HEX >= 0x030C0000 && CYTHON_USE_MODULE_STATE
   {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},
@@ -5156,7 +4842,7 @@ static CYTHON_SMALL_CODE int __pyx_pymod_exec_cityhash(PyObject *__pyx_pyinit_mo
   __pyx_m = __pyx_t_1;
   #endif
   #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
-  PyUnstable_Module_SetGIL(__pyx_m, Py_MOD_GIL_USED);
+  PyUnstable_Module_SetGIL(__pyx_m, Py_MOD_GIL_NOT_USED);
   #endif
   __pyx_mstate = __pyx_mstate_global;
   CYTHON_UNUSED_VAR(__pyx_t_1);
@@ -5231,115 +4917,115 @@ __Pyx_RefNannySetupContext("PyInit_cityhash", 0);
   (void)__Pyx_modinit_function_import_code(__pyx_mstate);
   /*--- Execution code ---*/
 
-  /* "cityhash.pyx":11
+  /* "cityhash.pyx":12
  * """
  * 
  * __author__      = "Eugene Scherba"             # <<<<<<<<<<<<<<
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.10'
+ * __version__     = '0.4.11'
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_author, __pyx_mstate_global->__pyx_kp_u_Eugene_Scherba) < 0) __PYX_ERR(0, 11, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_author, __pyx_mstate_global->__pyx_kp_u_Eugene_Scherba) < 0) __PYX_ERR(0, 12, __pyx_L1_error)
 
-  /* "cityhash.pyx":12
+  /* "cityhash.pyx":13
  * 
  * __author__      = "Eugene Scherba"
  * __email__       = "escherba+cityhash@gmail.com"             # <<<<<<<<<<<<<<
- * __version__     = '0.4.10'
+ * __version__     = '0.4.11'
  * __all__         = [
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_email, __pyx_mstate_global->__pyx_kp_u_escherba_cityhash_gmail_com) < 0) __PYX_ERR(0, 12, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_email, __pyx_mstate_global->__pyx_kp_u_escherba_cityhash_gmail_com) < 0) __PYX_ERR(0, 13, __pyx_L1_error)
 
-  /* "cityhash.pyx":13
+  /* "cityhash.pyx":14
  * __author__      = "Eugene Scherba"
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.10'             # <<<<<<<<<<<<<<
+ * __version__     = '0.4.11'             # <<<<<<<<<<<<<<
  * __all__         = [
  *     "CityHash32",
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_version, __pyx_mstate_global->__pyx_kp_u_0_4_10) < 0) __PYX_ERR(0, 13, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_version, __pyx_mstate_global->__pyx_kp_u_0_4_11) < 0) __PYX_ERR(0, 14, __pyx_L1_error)
 
-  /* "cityhash.pyx":14
+  /* "cityhash.pyx":15
  * __email__       = "escherba+cityhash@gmail.com"
- * __version__     = '0.4.10'
+ * __version__     = '0.4.11'
  * __all__         = [             # <<<<<<<<<<<<<<
  *     "CityHash32",
  *     "CityHash64",
 */
-  __pyx_t_2 = __Pyx_PyList_Pack(6, __pyx_mstate_global->__pyx_n_u_CityHash32, __pyx_mstate_global->__pyx_n_u_CityHash64, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeed, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeeds, __pyx_mstate_global->__pyx_n_u_CityHash128, __pyx_mstate_global->__pyx_n_u_CityHash128WithSeed); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 14, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyList_Pack(6, __pyx_mstate_global->__pyx_n_u_CityHash32, __pyx_mstate_global->__pyx_n_u_CityHash64, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeed, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeeds, __pyx_mstate_global->__pyx_n_u_CityHash128, __pyx_mstate_global->__pyx_n_u_CityHash128WithSeed); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 15, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_all, __pyx_t_2) < 0) __PYX_ERR(0, 14, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_all, __pyx_t_2) < 0) __PYX_ERR(0, 15, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":86
+  /* "cityhash.pyx":123
  * 
  * 
  * def CityHash32(data) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 32-bit hash from input data.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_1CityHash32, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 86, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_1CityHash32, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 123, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash32, __pyx_t_2) < 0) __PYX_ERR(0, 86, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash32, __pyx_t_2) < 0) __PYX_ERR(0, 123, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":115
+  /* "cityhash.pyx":144
  * 
  * 
  * def CityHash64(data) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 64-bit hash from input data.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_3CityHash64, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 115, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_3CityHash64, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64, __pyx_t_2) < 0) __PYX_ERR(0, 115, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64, __pyx_t_2) < 0) __PYX_ERR(0, 144, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":144
+  /* "cityhash.pyx":165
  * 
  * 
  * def CityHash64WithSeed(data, uint64 seed=0ULL) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 64-bit hash using a seed.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_5CityHash64WithSeed, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_5CityHash64WithSeed, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 165, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeed, __pyx_t_2) < 0) __PYX_ERR(0, 144, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeed, __pyx_t_2) < 0) __PYX_ERR(0, 165, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":175
+  /* "cityhash.pyx":188
  * 
  * 
  * def CityHash64WithSeeds(data, uint64 seed0=0LL, uint64 seed1=0LL) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 64-bit hash using two seeds.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_7CityHash64WithSeeds, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_7CityHash64WithSeeds, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 188, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeeds, __pyx_t_2) < 0) __PYX_ERR(0, 175, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash64WithSeeds, __pyx_t_2) < 0) __PYX_ERR(0, 188, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":206
+  /* "cityhash.pyx":211
  * 
  * 
  * def CityHash128(data) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 128-bit hash from input data.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_9CityHash128, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_9CityHash128, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 211, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash128, __pyx_t_2) < 0) __PYX_ERR(0, 206, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash128, __pyx_t_2) < 0) __PYX_ERR(0, 211, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "cityhash.pyx":237
+  /* "cityhash.pyx":234
  * 
  * 
- * def CityHash128WithSeed(data, seed: int = 0L) -> int:             # <<<<<<<<<<<<<<
+ * def CityHash128WithSeed(data, seed=0) -> int:             # <<<<<<<<<<<<<<
  *     """Obtain a 128-bit hash using a seed.
  * 
 */
-  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_11CityHash128WithSeed, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 237, __pyx_L1_error)
+  __pyx_t_2 = PyCFunction_NewEx(&__pyx_mdef_8cityhash_11CityHash128WithSeed, NULL, __pyx_mstate_global->__pyx_n_u_cityhash); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 234, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash128WithSeed, __pyx_t_2) < 0) __PYX_ERR(0, 237, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CityHash128WithSeed, __pyx_t_2) < 0) __PYX_ERR(0, 234, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "cityhash.pyx":1
@@ -5387,11 +5073,11 @@ __Pyx_RefNannySetupContext("PyInit_cityhash", 0);
 
 typedef struct {
     const char *s;
-#if 179 <= 65535
+#if 57 <= 65535
     const unsigned short n;
-#elif 179 / 2 < INT_MAX
+#elif 57 / 2 < INT_MAX
     const unsigned int n;
-#elif 179 / 2 < LONG_MAX
+#elif 57 / 2 < LONG_MAX
     const unsigned long n;
 #else
     const Py_ssize_t n;
@@ -5411,8 +5097,9 @@ typedef struct {
 static const char * const __pyx_string_tab_encodings[] = { 0 };
 static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_, sizeof(__pyx_k_), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_ */
-  {__pyx_k_0_4_10, sizeof(__pyx_k_0_4_10), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_0_4_10 */
+  {__pyx_k_0_4_11, sizeof(__pyx_k_0_4_11), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_0_4_11 */
   {__pyx_k_Argument, sizeof(__pyx_k_Argument), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Argument */
+  {__pyx_k_Argument_seed_has_incorrect_type, sizeof(__pyx_k_Argument_seed_has_incorrect_type), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Argument_seed_has_incorrect_type */
   {__pyx_k_CityHash128, sizeof(__pyx_k_CityHash128), 0, 1, 1}, /* PyObject cname: __pyx_n_u_CityHash128 */
   {__pyx_k_CityHash128WithSeed, sizeof(__pyx_k_CityHash128WithSeed), 0, 1, 1}, /* PyObject cname: __pyx_n_u_CityHash128WithSeed */
   {__pyx_k_CityHash32, sizeof(__pyx_k_CityHash32), 0, 1, 1}, /* PyObject cname: __pyx_n_u_CityHash32 */
@@ -5420,9 +5107,7 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_CityHash64WithSeed, sizeof(__pyx_k_CityHash64WithSeed), 0, 1, 1}, /* PyObject cname: __pyx_n_u_CityHash64WithSeed */
   {__pyx_k_CityHash64WithSeeds, sizeof(__pyx_k_CityHash64WithSeeds), 0, 1, 1}, /* PyObject cname: __pyx_n_u_CityHash64WithSeeds */
   {__pyx_k_Eugene_Scherba, sizeof(__pyx_k_Eugene_Scherba), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Eugene_Scherba */
-  {__pyx_k_Note_that_Cython_is_deliberately, sizeof(__pyx_k_Note_that_Cython_is_deliberately), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Note_that_Cython_is_deliberately */
   {__pyx_k_TypeError, sizeof(__pyx_k_TypeError), 0, 1, 1}, /* PyObject cname: __pyx_n_u_TypeError */
-  {__pyx_k_add_note, sizeof(__pyx_k_add_note), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_add_note */
   {__pyx_k_all, sizeof(__pyx_k_all), 0, 1, 1}, /* PyObject cname: __pyx_n_u_all */
   {__pyx_k_author, sizeof(__pyx_k_author), 0, 1, 1}, /* PyObject cname: __pyx_n_u_author */
   {__pyx_k_basestring, sizeof(__pyx_k_basestring), 0, 1, 1}, /* PyObject cname: __pyx_n_u_basestring */
@@ -5454,7 +5139,7 @@ static int __Pyx_InitStrings(__Pyx_StringTabEntry const *t, PyObject **target, c
 
 static int __Pyx_InitCachedBuiltins(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
-  __pyx_builtin_TypeError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_TypeError); if (!__pyx_builtin_TypeError) __PYX_ERR(0, 80, __pyx_L1_error)
+  __pyx_builtin_TypeError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_TypeError); if (!__pyx_builtin_TypeError) __PYX_ERR(0, 81, __pyx_L1_error)
   return 0;
   __pyx_L1_error:;
   return -1;
@@ -5475,7 +5160,7 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   __pyx_mstate->__pyx_umethod_PyDict_Type_pop.type = (PyObject*)&PyDict_Type;
   __pyx_mstate->__pyx_umethod_PyDict_Type_pop.method_name = &__pyx_mstate->__pyx_n_u_pop;
   if (__Pyx_InitStrings(__pyx_string_tab, __pyx_mstate->__pyx_string_tab, __pyx_string_tab_encodings) < 0) __PYX_ERR(0, 1, __pyx_L1_error);
-  __pyx_mstate->__pyx_int_0L = PyLong_FromString("0", 0, 0); if (unlikely(!__pyx_mstate->__pyx_int_0L)) __PYX_ERR(0, 1, __pyx_L1_error)
+  __pyx_mstate->__pyx_int_0 = PyLong_FromLong(0); if (unlikely(!__pyx_mstate->__pyx_int_0)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_int_64L = PyLong_FromString("64", 0, 0); if (unlikely(!__pyx_mstate->__pyx_int_64L)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_int_0xffffffffffffffffL = PyLong_FromString("0xffffffffffffffff", 0, 0); if (unlikely(!__pyx_mstate->__pyx_int_0xffffffffffffffffL)) __PYX_ERR(0, 1, __pyx_L1_error)
   return 0;
@@ -6017,6 +5702,114 @@ static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObj
     #else
     return __Pyx_PyObject_FastCall_fallback(func, args, (size_t)nargs, kwargs);
     #endif
+}
+
+/* RaiseException */
+static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause) {
+    PyObject* owned_instance = NULL;
+    if (tb == Py_None) {
+        tb = 0;
+    } else if (tb && !PyTraceBack_Check(tb)) {
+        PyErr_SetString(PyExc_TypeError,
+            "raise: arg 3 must be a traceback or None");
+        goto bad;
+    }
+    if (value == Py_None)
+        value = 0;
+    if (PyExceptionInstance_Check(type)) {
+        if (value) {
+            PyErr_SetString(PyExc_TypeError,
+                "instance exception may not have a separate value");
+            goto bad;
+        }
+        value = type;
+        type = (PyObject*) Py_TYPE(value);
+    } else if (PyExceptionClass_Check(type)) {
+        PyObject *instance_class = NULL;
+        if (value && PyExceptionInstance_Check(value)) {
+            instance_class = (PyObject*) Py_TYPE(value);
+            if (instance_class != type) {
+                int is_subclass = PyObject_IsSubclass(instance_class, type);
+                if (!is_subclass) {
+                    instance_class = NULL;
+                } else if (unlikely(is_subclass == -1)) {
+                    goto bad;
+                } else {
+                    type = instance_class;
+                }
+            }
+        }
+        if (!instance_class) {
+            PyObject *args;
+            if (!value)
+                args = PyTuple_New(0);
+            else if (PyTuple_Check(value)) {
+                Py_INCREF(value);
+                args = value;
+            } else
+                args = PyTuple_Pack(1, value);
+            if (!args)
+                goto bad;
+            owned_instance = PyObject_Call(type, args, NULL);
+            Py_DECREF(args);
+            if (!owned_instance)
+                goto bad;
+            value = owned_instance;
+            if (!PyExceptionInstance_Check(value)) {
+                PyErr_Format(PyExc_TypeError,
+                             "calling %R should have returned an instance of "
+                             "BaseException, not %R",
+                             type, Py_TYPE(value));
+                goto bad;
+            }
+        }
+    } else {
+        PyErr_SetString(PyExc_TypeError,
+            "raise: exception class must be a subclass of BaseException");
+        goto bad;
+    }
+    if (cause) {
+        PyObject *fixed_cause;
+        if (cause == Py_None) {
+            fixed_cause = NULL;
+        } else if (PyExceptionClass_Check(cause)) {
+            fixed_cause = PyObject_CallObject(cause, NULL);
+            if (fixed_cause == NULL)
+                goto bad;
+        } else if (PyExceptionInstance_Check(cause)) {
+            fixed_cause = cause;
+            Py_INCREF(fixed_cause);
+        } else {
+            PyErr_SetString(PyExc_TypeError,
+                            "exception causes must derive from "
+                            "BaseException");
+            goto bad;
+        }
+        PyException_SetCause(value, fixed_cause);
+    }
+    PyErr_SetObject(type, value);
+    if (tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+        PyException_SetTraceback(value, tb);
+#elif CYTHON_FAST_THREAD_STATE
+        PyThreadState *tstate = __Pyx_PyThreadState_Current;
+        PyObject* tmp_tb = tstate->curexc_traceback;
+        if (tb != tmp_tb) {
+            Py_INCREF(tb);
+            tstate->curexc_traceback = tb;
+            Py_XDECREF(tmp_tb);
+        }
+#else
+        PyObject *tmp_type, *tmp_value, *tmp_tb;
+        PyErr_Fetch(&tmp_type, &tmp_value, &tmp_tb);
+        Py_INCREF(tb);
+        PyErr_Restore(tmp_type, tmp_value, tb);
+        Py_XDECREF(tmp_tb);
+#endif
+    }
+bad:
+    Py_XDECREF(owned_instance);
+    return;
 }
 
 /* TupleAndListFromArray */
@@ -6807,114 +6600,6 @@ static void __Pyx_RaiseArgtupleInvalid(
                  (num_expected == 1) ? "" : "s", num_found);
 }
 
-/* RaiseException */
-static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause) {
-    PyObject* owned_instance = NULL;
-    if (tb == Py_None) {
-        tb = 0;
-    } else if (tb && !PyTraceBack_Check(tb)) {
-        PyErr_SetString(PyExc_TypeError,
-            "raise: arg 3 must be a traceback or None");
-        goto bad;
-    }
-    if (value == Py_None)
-        value = 0;
-    if (PyExceptionInstance_Check(type)) {
-        if (value) {
-            PyErr_SetString(PyExc_TypeError,
-                "instance exception may not have a separate value");
-            goto bad;
-        }
-        value = type;
-        type = (PyObject*) Py_TYPE(value);
-    } else if (PyExceptionClass_Check(type)) {
-        PyObject *instance_class = NULL;
-        if (value && PyExceptionInstance_Check(value)) {
-            instance_class = (PyObject*) Py_TYPE(value);
-            if (instance_class != type) {
-                int is_subclass = PyObject_IsSubclass(instance_class, type);
-                if (!is_subclass) {
-                    instance_class = NULL;
-                } else if (unlikely(is_subclass == -1)) {
-                    goto bad;
-                } else {
-                    type = instance_class;
-                }
-            }
-        }
-        if (!instance_class) {
-            PyObject *args;
-            if (!value)
-                args = PyTuple_New(0);
-            else if (PyTuple_Check(value)) {
-                Py_INCREF(value);
-                args = value;
-            } else
-                args = PyTuple_Pack(1, value);
-            if (!args)
-                goto bad;
-            owned_instance = PyObject_Call(type, args, NULL);
-            Py_DECREF(args);
-            if (!owned_instance)
-                goto bad;
-            value = owned_instance;
-            if (!PyExceptionInstance_Check(value)) {
-                PyErr_Format(PyExc_TypeError,
-                             "calling %R should have returned an instance of "
-                             "BaseException, not %R",
-                             type, Py_TYPE(value));
-                goto bad;
-            }
-        }
-    } else {
-        PyErr_SetString(PyExc_TypeError,
-            "raise: exception class must be a subclass of BaseException");
-        goto bad;
-    }
-    if (cause) {
-        PyObject *fixed_cause;
-        if (cause == Py_None) {
-            fixed_cause = NULL;
-        } else if (PyExceptionClass_Check(cause)) {
-            fixed_cause = PyObject_CallObject(cause, NULL);
-            if (fixed_cause == NULL)
-                goto bad;
-        } else if (PyExceptionInstance_Check(cause)) {
-            fixed_cause = cause;
-            Py_INCREF(fixed_cause);
-        } else {
-            PyErr_SetString(PyExc_TypeError,
-                            "exception causes must derive from "
-                            "BaseException");
-            goto bad;
-        }
-        PyException_SetCause(value, fixed_cause);
-    }
-    PyErr_SetObject(type, value);
-    if (tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-        PyException_SetTraceback(value, tb);
-#elif CYTHON_FAST_THREAD_STATE
-        PyThreadState *tstate = __Pyx_PyThreadState_Current;
-        PyObject* tmp_tb = tstate->curexc_traceback;
-        if (tb != tmp_tb) {
-            Py_INCREF(tb);
-            tstate->curexc_traceback = tb;
-            Py_XDECREF(tmp_tb);
-        }
-#else
-        PyObject *tmp_type, *tmp_value, *tmp_tb;
-        PyErr_Fetch(&tmp_type, &tmp_value, &tmp_tb);
-        Py_INCREF(tb);
-        PyErr_Restore(tmp_type, tmp_value, tb);
-        Py_XDECREF(tmp_tb);
-#endif
-    }
-bad:
-    Py_XDECREF(owned_instance);
-    return;
-}
-
 /* RaiseUnexpectedTypeError */
 static int
 __Pyx_RaiseUnexpectedTypeError(const char *expected, PyObject *obj)
@@ -6922,54 +6607,6 @@ __Pyx_RaiseUnexpectedTypeError(const char *expected, PyObject *obj)
     __Pyx_TypeName obj_type_name = __Pyx_PyType_GetFullyQualifiedName(Py_TYPE(obj));
     PyErr_Format(PyExc_TypeError, "Expected %s, got " __Pyx_FMT_TYPENAME,
                  expected, obj_type_name);
-    __Pyx_DECREF_TypeName(obj_type_name);
-    return 0;
-}
-
-/* ArgTypeTest */
-static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact)
-{
-    __Pyx_TypeName type_name;
-    __Pyx_TypeName obj_type_name;
-    PyObject *extra_info = __pyx_mstate_global->__pyx_empty_unicode;
-    int from_annotation_subclass = 0;
-    if (unlikely(!type)) {
-        PyErr_SetString(PyExc_SystemError, "Missing type object");
-        return 0;
-    }
-    else if (!exact) {
-        if (likely(__Pyx_TypeCheck(obj, type))) return 1;
-    } else if (exact == 2) {
-        if (__Pyx_TypeCheck(obj, type)) {
-            from_annotation_subclass = 1;
-            extra_info = __pyx_mstate_global->__pyx_kp_u_Note_that_Cython_is_deliberately;
-        }
-    }
-    type_name = __Pyx_PyType_GetFullyQualifiedName(type);
-    obj_type_name = __Pyx_PyType_GetFullyQualifiedName(Py_TYPE(obj));
-    PyErr_Format(PyExc_TypeError,
-        "Argument '%.200s' has incorrect type (expected " __Pyx_FMT_TYPENAME
-        ", got " __Pyx_FMT_TYPENAME ")"
-#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
-        "%s%U"
-#endif
-        , name, type_name, obj_type_name
-#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
-        , (from_annotation_subclass ? ". " : ""), extra_info
-#endif
-        );
-#if __PYX_LIMITED_VERSION_HEX >= 0x030C0000
-    if (exact == 2 && from_annotation_subclass) {
-        PyObject *res;
-        PyObject *vargs[2];
-        vargs[0] = PyErr_GetRaisedException();
-        vargs[1] = extra_info;
-        res = PyObject_VectorcallMethod(__pyx_mstate_global->__pyx_kp_u_add_note, vargs, 2, NULL);
-        Py_XDECREF(res);
-        PyErr_SetRaisedException(vargs[0]);
-    }
-#endif
-    __Pyx_DECREF_TypeName(type_name);
     __Pyx_DECREF_TypeName(obj_type_name);
     return 0;
 }

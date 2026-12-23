@@ -1,7 +1,7 @@
 [build-system]
 build-backend = "setuptools.build_meta"
 requires = [
-    "Cython",
+    "Cython>=3.1,<4",
     "py-cpuinfo",
     "setuptools",
     "wheel",
