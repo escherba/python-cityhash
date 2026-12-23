@@ -50,7 +50,6 @@ CXXFLAGS = []
 
 print("system: %s-%d" % (SYSTEM, BITS))
 print("available CPU flags:", CPU_FLAGS)
-print("environment:", ", ".join(["%s=%s" % (k, v) for k, v in os.environ.items()]))
 
 if SYSTEM == "nt":
     CXXFLAGS.extend(["/O2"])
@@ -195,7 +194,6 @@ setup(
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
         "Intended Audience :: Science/Research",
-        "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: C++",
         "Programming Language :: Cython",
