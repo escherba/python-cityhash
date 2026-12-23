@@ -13,6 +13,9 @@ jobs:
     name: Build wheels on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
+      # Let the other builds finish if one fails (e.g. no macOS arm64 runner
+      # available); rerun just the failed job with `gh run rerun <id> --failed`.
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-24.04
